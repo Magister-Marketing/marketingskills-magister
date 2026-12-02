@@ -13,23 +13,23 @@ Current versions of all skills. Agents can compare against local versions to che
 | attribution | 1.1.9 | 2026-11-17 |
 | churn-prevention | 2.0.1 | 2026-07-30 |
 | co-marketing | 2.0.0 | 2026-05-05 |
-| cold-email | 2.0.0 | 2026-05-05 |
+| cold-email | 2.0.1 | 2026-12-02 |
 | community-marketing | 2.0.0 | 2026-05-05 |
 | competitor-profiling | 2.0.1 | 2026-07-30 |
 | competitors | 2.0.1 | 2026-07-09 |
-| content-strategy | 2.0.1 | 2026-10-27 |
+| content-strategy | 2.0.2 | 2026-12-02 |
 | conversion-tracking | 1.0.6 | 2026-11-17 |
 | copy-editing | 2.0.0 | 2026-05-05 |
 | copywriting | 2.1.7 | 2026-11-19 |
-| cro | 2.0.0 | 2026-05-05 |
+| cro | 2.0.1 | 2026-12-02 |
 | customer-research | 2.0.1 | 2026-07-10 |
 | directory-submissions | 2.0.1 | 2026-07-30 |
-| emails | 2.0.3 | 2026-11-19 |
+| emails | 2.0.4 | 2026-12-02 |
 | events | 1.0.3 | 2026-11-17 |
 | free-tools | 2.0.0 | 2026-05-05 |
 | image | 2.0.3 | 2026-10-27 |
 | influencer-marketing | 1.4.3 | 2026-11-17 |
-| launch | 2.0.1 | 2026-06-16 |
+| launch | 2.0.2 | 2026-12-02 |
 | lead-magnets | 2.0.1 | 2026-10-27 |
 | link-building | 1.0.4 | 2026-11-17 |
 | marketing-council | 1.0.0 | 2026-07-06 |
@@ -39,19 +39,19 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-psychology | 2.0.0 | 2026-05-05 |
 | offers | 1.0.0 | 2026-06-16 |
 | onboarding | 2.0.0 | 2026-05-05 |
-| paywalls | 2.0.0 | 2026-05-05 |
+| paywalls | 2.0.1 | 2026-12-02 |
 | popups | 2.0.0 | 2026-05-05 |
 | pricing | 2.0.1 | 2026-06-16 |
 | product-marketing | 2.1.0 | 2026-07-16 |
-| programmatic-seo | 2.0.0 | 2026-05-05 |
+| programmatic-seo | 2.0.1 | 2026-12-02 |
 | prospecting | 1.1.2 | 2026-11-09 |
 | public-relations | 1.0.1 | 2026-07-30 |
 | referrals | 2.0.0 | 2026-05-05 |
 | reverse-engineer-marketing | 1.1.4 | 2026-11-17 |
 | revops | 2.0.0 | 2026-05-05 |
-| sales-enablement | 2.0.1 | 2026-06-16 |
+| sales-enablement | 2.0.2 | 2026-12-02 |
 | schema | 2.0.0 | 2026-05-05 |
-| seo-audit | 2.0.0 | 2026-05-05 |
+| seo-audit | 2.0.1 | 2026-12-02 |
 | signup | 2.0.0 | 2026-05-05 |
 | site-architecture | 2.0.0 | 2026-05-05 |
 | sms | 1.0.1 | 2026-10-06 |
@@ -59,6 +59,25 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.1.2 | 2026-10-27 |
 
 ## Recent Changes
+
+### 2.8.24 (2026-12-02)
+
+- **The client's stated limits win**: seo-audit (2.0.1) and
+  content-strategy's headless CMS reference (2.0.2) mark their title and
+  meta description lengths as defaults; a range the client, the brief or a
+  style guide states is the one to check against, counted, not estimated.
+  emails (2.0.4) says the same of its triggers, delays, sequence lengths
+  and character counts: a stated policy value is used as written.
+- **Count the audience from the rows**: emails (2.0.4) derives every
+  audience and segment count by applying the stated rules to the export row
+  by row, checks the rows on and next to each date cutoff against the
+  rule's exact comparison, handles blanks as the rule says, and reconciles
+  the counts before reporting them.
+- **Related skills, cleaned up**: emails, cold-email, cro, launch,
+  sales-enablement, paywalls and programmatic-seo carried an editing note
+  ("Related Skills: add ...") at the top of the body since the 2026-08
+  description rewrite. Each pointer now sits in the skill's Related Skills
+  list and the note is gone.
 
 ### 2.8.23 (2026-11-19)
 

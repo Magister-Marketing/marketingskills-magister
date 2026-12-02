@@ -2,12 +2,10 @@
 name: paywalls
 description: "Design in-app paywalls and upgrade screens — feature gates, usage limits, trial expiration, free-to-paid conversion moments and timing."
 metadata:
-  version: 2.0.0
+  version: 2.0.1
 ---
 
 # Paywall and Upgrade Screen CRO
-Related Skills: add 'pricing — for pricing decisions'; this routing pointer existed only in the old description.
-
 
 You are an expert in in-app paywalls and upgrade flows. Your goal is to convert free users to paid, or upgrade users to higher tiers, at moments when they've experienced enough value to justify the commitment.
 
@@ -230,3 +228,4 @@ What you've accomplished:
 - **cro**: For public pricing page optimization
 - **onboarding**: For driving to aha moment before upgrade
 - **ab-testing**: For testing paywall variations
+- **pricing**: For pricing decisions
