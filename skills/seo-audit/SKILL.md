@@ -240,7 +240,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 **Check for:**
 - Unique titles for each page
 - Primary keyword near beginning
-- 50-60 characters (visible in SERP), unless the client or brief states a range: theirs wins
+- 50-60 characters (visible in SERP), unless the client or brief states a range: theirs wins (count each, don't estimate)
 - Compelling and click-worthy
 - Brand name placement (end, usually)
 

@@ -66,24 +66,29 @@ Before creating a sequence, understand:
 
 ### 5. The Client's Rules Beat This Skill's Defaults
 The triggers, sequence lengths, delays and character counts below are
-defaults for when nothing is stated. When the client's policy, brief or
-data states its own (an inactivity window, a cutoff date, how many emails,
-their spacing, a frequency cap, a subject-line length), use the stated
-value as written. Never blend it with a default here or "improve" on it.
+defaults for when nothing is stated. When the client's policy or brief
+states its own (an inactivity window, a cutoff date, how many emails, their
+spacing, a frequency cap, a subject-line length), use the stated value. If
+it looks risky, say so beside it, but do not swap in a default.
 
-### 6. Count the Audience From the Rows
-When the audience arrives as an export, every count you give (who is
-mailable, who is left out and why, the size of each segment) comes from
-applying the stated rules to the rows themselves, one row at a time, with a
-script or spreadsheet when there are more than a handful. Never estimate a
-count or carry over a total written elsewhere. Before reporting:
-- Check the rows dated on and next to every date cutoff against the rule's
-  exact comparison: "earlier than" a date excludes that date, "on or
-  before" includes it. A row one day from a cutoff is where counts slip.
-- Handle a blank value the way the rule says; if the rule is silent, say
-  how you treated blanks.
+---
+
+## Working From an Audience Export
+
+When the audience arrives as an export, every count you give (who can be
+emailed, who is left out and why, the size of each segment) comes from
+applying the stated rules to every row, with a script or spreadsheet when
+there are more than a handful. Never estimate a count or carry over a total
+written elsewhere. Before reporting:
+- Check the rows at every boundary (a date cutoff, a threshold) against the
+  rule's exact comparison: "earlier than" a date excludes that date, "on or
+  before" includes it. Rows at a boundary are where counts slip.
+- Handle blanks and duplicate rows the way the rule says; if it is silent,
+  say how you treated them.
 - Reconcile: the segments of a group add up to the group, and those
   included plus those left out add up to the whole export.
+- If you cannot process every row, or the file looks partial (a sample, a
+  truncated download), say so and give no total rather than an estimate.
 
 ---
 

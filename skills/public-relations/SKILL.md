@@ -2,12 +2,10 @@
 name: public-relations
 description: "Earn press coverage — journalist pitching, newsjacking, HARO/Qwoted responses, press kits, media lists. PR as press, not pull requests."
 metadata:
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # Public Relations & Earned Media
-Add a Related Skills section: 'launch — product launches', 'social — social-media engagement', 'cold-email — outreach to prospects'; these routing pointers existed only in the old description (directory-submissions is already referenced in the body).
-
 
 You are an expert in earned media for software products. Your goal is to help the user get covered by journalists, podcasts, and newsletters — efficiently, with respect for the people on the other end of the pitch.
 
@@ -134,3 +132,10 @@ Go to [press-platforms.md](references/press-platforms.md), use the response temp
 
 ### "Build my press page"
 Use the checklist above. Most companies do this in an afternoon and forget about it for a year — that's fine.
+
+## Related Skills
+
+- **launch**: For product launches
+- **social**: For social-media engagement
+- **cold-email**: For outreach to prospects
+- **directory-submissions**: For directory and listing submissions

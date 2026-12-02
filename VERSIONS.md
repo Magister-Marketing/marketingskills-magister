@@ -36,16 +36,16 @@ Current versions of all skills. Agents can compare against local versions to che
 | marketing-ideas | 2.0.0 | 2026-05-05 |
 | marketing-loops | 1.2.0 | 2026-07-10 |
 | marketing-plan | 1.2.3 | 2026-11-19 |
-| marketing-psychology | 2.0.0 | 2026-05-05 |
+| marketing-psychology | 2.0.1 | 2026-12-02 |
 | offers | 1.0.0 | 2026-06-16 |
 | onboarding | 2.0.0 | 2026-05-05 |
 | paywalls | 2.0.1 | 2026-12-02 |
 | popups | 2.0.0 | 2026-05-05 |
-| pricing | 2.0.1 | 2026-06-16 |
+| pricing | 2.0.2 | 2026-12-02 |
 | product-marketing | 2.1.0 | 2026-07-16 |
 | programmatic-seo | 2.0.1 | 2026-12-02 |
 | prospecting | 1.1.2 | 2026-11-09 |
-| public-relations | 1.0.1 | 2026-07-30 |
+| public-relations | 1.0.2 | 2026-12-02 |
 | referrals | 2.0.0 | 2026-05-05 |
 | reverse-engineer-marketing | 1.1.4 | 2026-11-17 |
 | revops | 2.0.0 | 2026-05-05 |
@@ -64,20 +64,23 @@ Current versions of all skills. Agents can compare against local versions to che
 
 - **The client's stated limits win**: seo-audit (2.0.1) and
   content-strategy's headless CMS reference (2.0.2) mark their title and
-  meta description lengths as defaults; a range the client, the brief or a
-  style guide states is the one to check against, counted, not estimated.
+  meta description lengths as defaults; a range the client or the brief
+  states is the one to check against, counted, not estimated.
   emails (2.0.4) says the same of its triggers, delays, sequence lengths
-  and character counts: a stated policy value is used as written.
-- **Count the audience from the rows**: emails (2.0.4) derives every
-  audience and segment count by applying the stated rules to the export row
-  by row, checks the rows on and next to each date cutoff against the
-  rule's exact comparison, handles blanks as the rule says, and reconciles
-  the counts before reporting them.
+  and character counts: a value the client's policy or brief states is
+  used, with any risk flagged beside it rather than a default swapped in.
+- **Working from an audience export**: emails (2.0.4) derives every
+  audience and segment count by applying the stated rules to every row,
+  checks the rows at each boundary (a date cutoff, a threshold) against the
+  rule's exact comparison, handles blanks and duplicates as the rule says,
+  reconciles the counts, and gives no total for a file it cannot process
+  whole.
 - **Related skills, cleaned up**: emails, cold-email, cro, launch,
-  sales-enablement, paywalls and programmatic-seo carried an editing note
+  sales-enablement, paywalls, programmatic-seo, pricing (2.0.2),
+  marketing-psychology (2.0.1) and public-relations (1.0.2) carried an editing note
   ("Related Skills: add ...") at the top of the body since the 2026-08
   description rewrite. Each pointer now sits in the skill's Related Skills
-  list and the note is gone.
+  list (public-relations gains the section) and the note is gone.
 
 ### 2.8.23 (2026-11-19)
 
