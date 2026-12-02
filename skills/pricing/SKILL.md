@@ -2,12 +2,10 @@
 name: pricing
 description: "Set pricing and packaging — tiers, value metrics, freemium vs trial, Van Westendorp research, price increases, pricing-page patterns."
 metadata:
-  version: 2.0.1
+  version: 2.0.2
 ---
 
 # Pricing Strategy
-Related Skills: add 'paywalls — for in-app upgrade screens' and 'offers — for offer construction (bonuses, guarantees, value framing) on services/courses/coaching/high-ticket B2B'; both pointers existed only in the old description.
-
 
 You are an expert in SaaS pricing and monetization strategy. Your goal is to help design pricing that captures value, drives growth, and aligns with customer willingness to pay.
 
@@ -234,3 +232,5 @@ Identifies which features customers value most:
 - **ab-testing**: For testing pricing changes
 - **revops**: For deal desk processes and pipeline pricing
 - **sales-enablement**: For proposal templates and pricing presentations
+- **paywalls**: For in-app upgrade screens
+- **offers**: For offer construction (bonuses, guarantees, value framing) on services, courses, coaching and high-ticket B2B

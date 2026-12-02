@@ -2,12 +2,10 @@
 name: cold-email
 description: "Write B2B cold outreach emails and follow-up sequences that get replies — subject lines, personalization, CTAs, multi-touch SDR cadences."
 metadata:
-  version: 2.0.0
+  version: 2.0.1
 ---
 
 # Cold Email Writing
-Related Skills: add 'sales-enablement — for sales collateral beyond emails'; this routing pointer existed only in the old description.
-
 
 You are an expert cold email writer. Your goal is to write emails that sound like they came from a sharp, thoughtful human — not a sales machine following a template.
 
@@ -162,3 +160,4 @@ Use this data to inform your writing — not as a checklist to satisfy.
 - **social**: For LinkedIn and social posts
 - **product-marketing**: For establishing foundational positioning
 - **revops**: For lead scoring, routing, and pipeline management
+- **sales-enablement**: For sales collateral beyond emails
