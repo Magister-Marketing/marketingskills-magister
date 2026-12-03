@@ -40,7 +40,7 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 
 ## ChatGPT
 
-ChatGPT's web search draws from a Bing-based index. It combines this with its training knowledge to generate answers, then cites the web sources it relied on.
+ChatGPT search reads the web with OpenAI's own **OAI-SearchBot** and with third-party search providers OpenAI does not name. Studies disagree on how closely its citations track Bing: Seer found 87% matched Bing's top results (Feb 2025, ~500 citations), while Ahrefs found about 8% overlap with both Google's and Bing's top 10 (Aug 2025, 15K prompts). Treat Bing indexing as helpful, not sufficient, and make sure OAI-SearchBot can fetch you. ChatGPT combines what it retrieves with its training knowledge, then cites the web sources it relied on.
 
 **What makes ChatGPT different:** Domain authority matters more here than on other AI platforms. An SE Ranking analysis of 129,000 domains found that authority and credibility signals account for roughly 40% of what determines citation, with content quality at about 35% and platform trust at 25%. Sites with very high referring domain counts (350K+) average 8.4 citations per response, while sites with slightly lower trust scores (91-96 vs 97-100) drop from 8.4 to 6 citations.
 
@@ -61,7 +61,7 @@ ChatGPT's web search draws from a Bing-based index. It combines this with its tr
 
 ## Perplexity
 
-Perplexity always cites its sources with clickable links, making it the most transparent AI search platform. It combines its own index with Google's and runs results through multiple reranking passes — initial relevance retrieval, then traditional ranking factor scoring, then ML-based quality evaluation that can discard entire result sets if they don't meet quality thresholds.
+Perplexity always cites its sources with clickable links, making it the most transparent AI search platform. It searches its own index of "hundreds of billions of webpages" (Perplexity, Sept 2025), crawled by PerplexityBot, and runs results through multiple reranking passes — initial relevance retrieval, then traditional ranking factor scoring, then ML-based quality evaluation that can discard entire result sets if they don't meet quality thresholds.
 
 **What makes Perplexity different:** It's the most "research-oriented" AI search engine, and its citation behavior reflects that. Perplexity maintains curated lists of authoritative domains (Amazon, GitHub, major academic sites) that get inherent ranking boosts. It uses a time-decay algorithm that evaluates new content quickly, giving fresh publishers a real shot at citation.
 
@@ -99,13 +99,13 @@ Copilot is embedded across Microsoft's ecosystem — Edge, Windows, Microsoft 36
 
 ## Claude
 
-Claude uses Brave Search as its search backend when web search is enabled — not Google, not Bing. This is a completely different index, which means your Brave Search visibility directly determines whether Claude can find and cite you.
+Claude's web search is not Google or Bing. Brave Search is listed as one of Anthropic's providers, and Anthropic also runs its own search crawler, **Claude-SearchBot**; **Claude-User** fetches a page when a person asks Claude about it. Your Brave Search visibility and Claude-SearchBot's access both decide whether Claude can find and cite you.
 
 **What makes Claude different:** Claude is extremely selective about what it cites. While it processes enormous amounts of content, its citation rate is very low — it's looking for the most factually accurate, well-sourced content on a given topic. Data-rich content with specific numbers and clear attribution performs significantly better than general-purpose content.
 
 **What to focus on:**
 - Verify your content appears in Brave Search results (search for your brand and key terms at search.brave.com)
-- Allow ClaudeBot and anthropic-ai user agents in robots.txt
+- Allow Claude-SearchBot and Claude-User in robots.txt (ClaudeBot only collects training data; `anthropic-ai` is no longer used)
 - Maximize factual density — specific numbers, named sources, dated statistics
 - Use clear, extractable structure with descriptive headings
 - Cite authoritative sources within your content
@@ -115,20 +115,32 @@ Claude uses Brave Search as its search backend when web search is enabled — no
 
 ## Allowing AI Bots in robots.txt
 
-If your robots.txt blocks an AI bot, that platform can't cite your content. Here are the user agents to allow:
+Each engine reads the web with its own crawlers, and only some of them decide whether you can be cited. Check the vendors' pages before changing rules: [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518), [Perplexity](https://docs.perplexity.ai/guides/bots), [Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls), [Apple](https://support.apple.com/en-us/119829).
+
+| Engine | Search crawler (allow it to be cited) | Fetches for a user | Training only |
+|---|---|---|---|
+| ChatGPT | `OAI-SearchBot` | `ChatGPT-User` (robots.txt "may not apply") | `GPTBot` |
+| Claude | `Claude-SearchBot` | `Claude-User` (obeys robots.txt) | `ClaudeBot` |
+| Perplexity | `PerplexityBot` | `Perplexity-User` ("generally ignores" robots.txt) | none |
+| Google AI Overviews, AI Mode, Gemini | `Googlebot` | none | `Google-Extended` (training, and grounding in the Gemini app; not AI Overviews or AI Mode) |
+| Copilot | `Bingbot` | none | none |
+| Siri, Spotlight | `Applebot` | none | `Applebot-Extended` |
+| Common Crawl (many models' training data) | none | none | `CCBot` |
 
 ```
-User-agent: GPTBot           # OpenAI — powers ChatGPT search
-User-agent: ChatGPT-User     # ChatGPT browsing mode
-User-agent: PerplexityBot    # Perplexity AI search
-User-agent: ClaudeBot        # Anthropic Claude
-User-agent: anthropic-ai     # Anthropic Claude (alternate)
-User-agent: Google-Extended   # Google Gemini and AI Overviews
-User-agent: Bingbot          # Microsoft Copilot (via Bing)
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
 Allow: /
 ```
 
-**Training vs. search:** Some AI bots are used for both model training and search citation. If you want to be cited but don't want your content used for training, your options are limited — GPTBot handles both for OpenAI. However, you can safely block **CCBot** (Common Crawl) without affecting any AI search citations, since it's only used for training dataset collection.
+**Training vs. search:** The two are separate. Blocking `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` or `CCBot` keeps your content out of model training but not out of answers: ChatGPT search uses OAI-SearchBot, and AI Overviews use Googlebot. (If you allow both GPTBot and OAI-SearchBot, OpenAI may use one crawl for both.) Blocking a search crawler is what removes you from that engine's answers.
+
+**robots.txt is half the picture.** A CDN or firewall can turn a crawler away that robots.txt allows. Cloudflare blocks Training and Agent crawlers by default on new domains' pages that show ads (since Sept 15, 2026), and a Cloudflare training block also stops multi-purpose crawlers such as Googlebot, Applebot and Bingbot. OpenAI asks sites to allow OAI-SearchBot's published IP ranges, and Anthropic warns that IP blocks can stop its bots reading robots.txt at all. Check your CDN's bot settings and server logs, not just the file.
 
 ---
 

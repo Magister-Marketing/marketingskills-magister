@@ -2,7 +2,7 @@
 name: ai-seo
 description: "Optimize for AI search (AEO/GEO/LLMO) — get cited in AI Overviews, ChatGPT, Perplexity, Claude answers; llms.txt, OKF, extractable structure."
 metadata:
-  version: 2.2.0
+  version: 2.2.1
 ---
 
 # AI SEO
@@ -48,11 +48,11 @@ Gather this context (ask if not provided):
 | Platform | How It Works | Source Selection |
 |----------|-------------|----------------|
 | **Google AI Overviews** | Summarizes top-ranking pages | Strong correlation with traditional rankings |
-| **ChatGPT (with search)** | Searches web, cites sources | Draws from wider range, not just top-ranked |
-| **Perplexity** | Always cites sources with links | Favors authoritative, recent, well-structured content |
+| **ChatGPT (with search)** | OAI-SearchBot plus unnamed third-party search providers | Draws from wider range, not just top-ranked |
+| **Perplexity** | Own index (PerplexityBot); always cites sources with links | Favors authoritative, recent, well-structured content |
 | **Gemini** | Google's AI assistant | Pulls from Google index + Knowledge Graph |
 | **Copilot** | Bing-powered AI search | Bing index + authoritative sources |
-| **Claude** | Brave Search (when enabled) | Training data + Brave search results |
+| **Claude** | Web search (Brave Search among its providers) plus Claude-SearchBot | Training data + search results |
 
 For a deep dive on how each platform selects sources and what to optimize per platform, see [references/platform-ranking-factors.md](references/platform-ranking-factors.md).
 
@@ -158,17 +158,18 @@ For each priority page, verify:
 
 ### Step 4: AI Bot Access Check
 
-Verify your robots.txt allows AI crawlers. Each AI platform has its own bot, and blocking it means that platform can't cite you:
+Verify the crawlers that decide whether you can be cited are allowed, in robots.txt and at your CDN or firewall. Each platform separates search from training:
 
-- **GPTBot** and **ChatGPT-User** — OpenAI (ChatGPT)
-- **PerplexityBot** — Perplexity
-- **ClaudeBot** and **anthropic-ai** — Anthropic (Claude)
-- **Google-Extended** — Google Gemini and AI Overviews
-- **Bingbot** — Microsoft Copilot (via Bing)
+- **OpenAI**: **OAI-SearchBot** (ChatGPT search; allow it). **ChatGPT-User** fetches a page a user asks about, and OpenAI says robots.txt "may not apply". **GPTBot** is training only.
+- **Anthropic**: **Claude-SearchBot** (Claude's search index) and **Claude-User** (fetches for a user; obeys robots.txt). **ClaudeBot** is training only.
+- **Perplexity**: **PerplexityBot** (its index). **Perplexity-User** "generally ignores" robots.txt.
+- **Google**: **Googlebot** feeds Search, AI Overviews and AI Mode. **Google-Extended** covers Gemini training and grounding in the Gemini app, not AI Overviews or AI Mode.
+- **Microsoft**: **Bingbot** feeds Bing and Copilot.
+- **Apple**: **Applebot** feeds Siri and Spotlight; **Applebot-Extended** is a training opt-out.
 
-Check your robots.txt for `Disallow` rules targeting any of these. If you find them blocked, you have a business decision to make: blocking prevents AI training on your content but also prevents citation. One middle ground is blocking training-only crawlers (like **CCBot** from Common Crawl) while allowing the search bots listed above.
+Blocking a training-only crawler (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) keeps you out of training, not out of answers. Blocking a search crawler removes you from that engine's answers. Then check the CDN: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and its training block also stops Googlebot, Applebot and Bingbot.
 
-See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
+See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full table, a robots.txt example and the vendors' pages.
 
 ---
 
@@ -432,7 +433,7 @@ Google's guide calls these out explicitly — they hurt across both traditional 
 2. **Chunk pages into AI-bait fragments**. Google's guide is direct: *"Don't break your content into tiny pieces for AI to better understand it."* Use normal paragraph + heading structure.
 3. **Generate at scale for ranking manipulation**. AI-generated content is fine *if* it meets Search Essentials and spam policies. Mass-producing thin variations does not.
 4. **Pursue inauthentic mentions**. Don't fabricate citations or bulk-spam Reddit/Wikipedia for AI visibility. Real participation only.
-5. **Block AI crawlers if you want citation**. Blocking GPTBot, PerplexityBot, ClaudeBot, Google-Extended means those engines literally cannot cite you. Block training-only crawlers (CCBot) if you must, not the search-and-cite ones.
+5. **Block the search crawlers if you want citation**. Blocking OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot or Bingbot keeps you out of those engines' answers. The training-only crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) are a separate choice: blocking them opts out of training, not citation.
 6. **Hide your main content behind JS that doesn't render**. Both core Search and AI agents need to see your content; JS-only rendering loses both audiences.
 7. **Skip E-E-A-T fundamentals**. Author identity, first-hand experience, expertise signals, transparent sourcing — Google's guide leans heavily on these for AI features.
 
@@ -455,7 +456,7 @@ For tactical guidance on SaaS product pages, blog content, comparison/alternativ
 - **No structured data** — Schema markup gives AI systems structured context about your content
 - **Keyword stuffing** — Unlike traditional SEO where it's just ineffective, keyword stuffing actively reduces AI visibility by 10% (Princeton GEO study)
 - **Hiding pricing behind "contact sales" or JS-rendered pages** — AI agents evaluating your product on behalf of buyers can't parse what they can't read. Add a `/pricing.md` file
-- **Blocking AI bots** — If GPTBot, PerplexityBot, or ClaudeBot are blocked in robots.txt, those platforms can't cite you
+- **Blocking the wrong AI bots** — Blocking OAI-SearchBot, Claude-SearchBot or PerplexityBot (or a CDN rule doing it for you) keeps you out of those platforms' answers; blocking GPTBot or ClaudeBot only opts out of training
 - **Generic content without data** — "We're the best" won't get cited. "Our customers see 3x improvement in [metric]" will
 - **Forgetting to monitor** — You can't improve what you don't measure. Check AI visibility monthly at minimum
 

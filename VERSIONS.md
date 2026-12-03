@@ -7,7 +7,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ab-testing | 2.0.2 | 2026-10-06 |
 | ad-creative | 2.9.4 | 2026-10-27 |
 | ads | 2.2.1 | 2026-10-22 |
-| ai-seo | 2.2.0 | 2026-07-09 |
+| ai-seo | 2.2.1 | 2026-12-02 |
 | analytics | 2.3.2 | 2026-10-22 |
 | aso | 2.0.0 | 2026-05-05 |
 | attribution | 1.1.9 | 2026-11-17 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.1.2 | 2026-10-27 |
 
 ## Recent Changes
+
+### 2.8.25 (2026-12-02)
+
+- **ai-seo** (2.2.0 → 2.2.1): crawler advice matches what the vendors document. Each engine's search crawler (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot, Applebot) is now separated from its training-only one (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) and its user-triggered fetcher (ChatGPT-User and Perplexity-User may ignore robots.txt; Claude-User obeys it). The skill no longer says GPTBot powers ChatGPT search, that Google-Extended controls AI Overviews, or that blocking GPTBot or ClaudeBot stops citation, and drops the retired `anthropic-ai` token. Adds the CDN half of crawler access (Cloudflare's default training and agent blocks, which also stop Googlebot, Applebot and Bingbot), and replaces "ChatGPT draws from a Bing-based index" and "Perplexity combines its own index with Google's" with what OpenAI and Perplexity say and what the overlap studies found.
 
 ### 2.8.24 (2026-12-02)
 
