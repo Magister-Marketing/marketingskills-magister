@@ -105,14 +105,17 @@ available. Ask the user to paste missing fields if critical.
 
 ### Visual asset assessment
 
-Text scrapes cannot extract screenshot images or caption text. **Take a
-screenshot of the listing page** (`magister-screenshot` skill, with
-`full_page: true`) to get visual data:
+Text scrapes cannot extract screenshot images or caption text. **Take
+screenshots of the listing page** with the `magister-screenshot` skill:
 
-1. Capture a full-page screenshot of the listing URL
-2. Assess the screenshot for: icon quality, screenshot count, caption text,
-   messaging quality, preview video presence, feature graphic (Google Play)
-3. If screenshot capture is unavailable, ask the user to share a screenshot of
+1. Capture the top (`full_page: false`, the first 1280 x 800): the icon, title
+   and first screenshots at full size. Read caption text here.
+2. Capture the whole page (`full_page: true`) for screenshot count and order,
+   preview video and feature graphic (Google Play). Viewing shrinks a long
+   page, so its captions are too small to read: take them from step 1.
+3. Assess: icon quality, screenshot count, caption text, messaging quality,
+   preview video presence, feature graphic (Google Play)
+4. If screenshot capture is unavailable, ask the user to share a screenshot of
    the listing page
 
 **Promotional text (Apple):** This 170-char field appears above the description

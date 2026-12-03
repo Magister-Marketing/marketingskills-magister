@@ -62,7 +62,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ### 2.14.30 (2026-12-03)
 
-- **aso** (2.1.0 → 2.1.1): the listing screenshot names `magister-screenshot`'s `full_page` option instead of Urlbox, which Magister no longer uses.
+- **aso** (2.1.0 → 2.1.1): listing screenshots come from `magister-screenshot` instead of Urlbox, which Magister no longer uses: caption text from the top of the page, where the first screenshots show at full size, and count, order, video and feature graphic from the whole page, which viewing shrinks too far to read captions.
 
 ### 2.14.29 (2026-12-03)
 
