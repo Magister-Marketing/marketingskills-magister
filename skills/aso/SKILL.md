@@ -2,7 +2,7 @@
 name: aso
 description: "Audit and optimize App Store and Google Play listings — score metadata, keywords, visuals, ratings; competitor comparison. Use on store URLs."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # ASO Audit
@@ -106,8 +106,8 @@ available. Ask the user to paste missing fields if critical.
 ### Visual asset assessment
 
 Text scrapes cannot extract screenshot images or caption text. **Take a
-screenshot of the listing page** (`magister-screenshot` skill — full-page
-capture via Urlbox) to get visual data:
+screenshot of the listing page** (`magister-screenshot` skill, with
+`full_page: true`) to get visual data:
 
 1. Capture a full-page screenshot of the listing URL
 2. Assess the screenshot for: icon quality, screenshot count, caption text,
