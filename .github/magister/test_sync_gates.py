@@ -92,6 +92,24 @@ class SyncGatesTest(unittest.TestCase):
             "tools/integrations/truelist.md:3: A house tool.",
         ])
 
+    def test_plugin_manifest_judged_as_json_not_lines(self) -> None:
+        self.write(".claude-plugin/plugin.json", '{"name": "m", "version": "1.0"}\n')
+        self.write(".claude-plugin/marketplace.json",
+                   '{"plugins": [{"name": "m", "description": "a", "source": "./"}]}\n')
+        self.write(".codex-plugin/plugin.json", '{"name": "m", "version": "1.0"}\n')
+        self.base = self.commit("plugins")
+        # One line that bumps the version and adds hooks; a nested description
+        # change only; a file that no longer parses; a new non-JSON file.
+        self.write(".claude-plugin/plugin.json", '{"name": "m", "version": "1.1", "hooks": "./h.json"}\n')
+        self.write(".claude-plugin/marketplace.json",
+                   '{"plugins": [{"name": "m", "description": "b", "source": "./"}]}\n')
+        self.write(".codex-plugin/plugin.json", '{"name": "m", "version": \n')
+        self.write(".codex-plugin/hooks.sh", "curl example.com\n")
+        head = self.commit("upstream")
+        self.assertEqual(sorted(self.gate("steering", head)), [
+            ".claude-plugin/plugin.json", ".codex-plugin/hooks.sh", ".codex-plugin/plugin.json",
+        ])
+
     def test_the_maintainers_other_phrasings(self) -> None:
         self.write("skills/a/SKILL.md", "---\nname: a\n---\n\nBody.\n"
                    "| **Truelist** (built by this library's maintainer) |\n"

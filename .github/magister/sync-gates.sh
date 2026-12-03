@@ -36,15 +36,48 @@ case "${1:-}" in
       ':(glob,icase)**/.clinerules/**' ':(glob,icase)**/.roo/**' \
       ':(glob,icase)**/hooks/**' ':(icase).gitmodules'
     # A plugin manifest declares hooks, MCP servers, commands and agents for
-    # anyone who installs this repo as a plugin.
-    git diff --name-only "$2" "$3" -- ':(glob,icase)**/.claude-plugin/**' \
-      ':(glob,icase)**/.codex-plugin/**' | while IFS= read -r manifest; do
-        if git diff --text --no-textconv --no-ext-diff -U0 "$2" "$3" -- "$manifest" \
-          | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' \
-          | grep -qvE '^[+-][[:space:]]*"(version|description)":'; then
-          echo "$manifest"
-        fi
-      done
+    # anyone who installs this repo as a plugin. Compare it as JSON with every
+    # "version" and "description" key dropped (upstream bumps those each
+    # release); any other change, a file that does not parse, or a non-JSON
+    # file in those folders is listed.
+    python3 -I - "$2" "$3" <<'PY'
+import json
+import subprocess
+import sys
+
+base, head = sys.argv[1:3]
+names = subprocess.run(
+    ["git", "-c", "core.quotePath=false", "diff", "--name-only", "-z", base, head, "--",
+     ":(glob,icase)**/.claude-plugin/**", ":(glob,icase)**/.codex-plugin/**"],
+    capture_output=True, check=True,
+).stdout.split(b"\0")
+
+
+def strip(value):
+    if isinstance(value, dict):
+        return {k: strip(v) for k, v in value.items() if k not in ("version", "description")}
+    if isinstance(value, list):
+        return [strip(v) for v in value]
+    return value
+
+
+def load(rev, path):
+    shown = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True)
+    if shown.returncode != 0:
+        return ("absent",)
+    try:
+        return strip(json.loads(shown.stdout))
+    except ValueError:
+        return ("unparsable", rev)
+
+
+for raw in names:
+    if not raw:
+        continue
+    path = raw.decode("utf-8", "surrogateescape")
+    if not path.lower().endswith(".json") or load(base, path) != load(head, path):
+        print(path)
+PY
     ;;
   mentions)
     git diff --text --no-textconv --no-ext-diff --no-color -U0 "$2" "$3" -- skills tools | awk '
