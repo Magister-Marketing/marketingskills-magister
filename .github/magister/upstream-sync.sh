@@ -28,12 +28,12 @@ set -euo pipefail
 # Upstream's in-tree .gitattributes must not change how its content merges or
 # diffs here (a merge=union driver merges a conflict silently; -diff hides added
 # lines from the Magister gate): read attributes from the empty tree.
-# GIT_ATTR_SOURCE needs git 2.40.
+# GIT_ATTR_SOURCE needs git 2.41.
 EMPTY_TREE=4b825dc642cb6eb9a060e54bf8d69288fbee4904
 export GIT_ATTR_SOURCE="$EMPTY_TREE"
 GIT_V="$(git version | awk '{print $3}')"
-if [ "$(printf '%s\n2.40.0\n' "$GIT_V" | sort -V | head -1)" != 2.40.0 ]; then
-  echo "git $GIT_V is older than 2.40 and ignores GIT_ATTR_SOURCE; refusing to sync." >&2
+if [ "$(printf '%s\n2.41.0\n' "$GIT_V" | sort -V | head -1)" != 2.41.0 ]; then
+  echo "git $GIT_V is older than 2.41 and ignores GIT_ATTR_SOURCE; refusing to sync." >&2
   exit 1
 fi
 
@@ -49,6 +49,8 @@ SCAN_SH="$(mktemp)"
 cp "$HERE/network-scan.sh" "$SCAN_SH"
 RESOLVE_PY="$(mktemp)"
 cp "$HERE/resolve-conflicts.py" "$RESOLVE_PY"
+GATES_SH="$(mktemp)"
+cp "$HERE/sync-gates.sh" "$GATES_SH"
 REPORT="$(mktemp -d)"
 : >"$REPORT/kept-removed.txt"; : >"$REPORT/kept-descriptions.txt"
 # Snapshot the monorepo's scanner too, before any merge or checkout can write
@@ -93,7 +95,7 @@ REMOTE="$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)"
 
 # Who worked on the branch beyond main and upstream? (A failed git log stops the run.)
 AUTHORS=""
-if [ -n "$REMOTE" ]; then AUTHORS="$(git log --format=%ae "$REMOTE" --not "$BASE" "$UP")"; fi
+if [ -n "$REMOTE" ]; then AUTHORS="$(git log --format='%ae%n%ce' "$REMOTE" --not "$BASE" "$UP")"; fi
 HUMAN=0
 if [ -n "$AUTHORS" ] && grep -qvx "$BOT_EMAIL" <<<"$AUTHORS"; then HUMAN=1; fi
 # Build on the branch only when a person pushed to it and its PR is open, so
@@ -241,7 +243,10 @@ $CONFLICT_MD"
   # conflicting until resolved and none of upstream's workflows run on it.
   git checkout -q --detach "$UP"
   hold_back_workflows "$BASE"
-  git diff --cached --quiet || bot commit -q -m "Keep the fork's workflows (upstream's are held back)"
+  git rm -rq --cached --ignore-unmatch .github/magister
+  rm -rf .github/magister
+  git checkout "$BASE" -- .github/magister
+  git diff --cached --quiet || bot commit -q -m "Keep the fork's workflows and sync scripts (upstream's are held back)"
   PLACE="$(git rev-parse HEAD)"
   # Same tree as the bot's earlier placeholder: nothing to push.
   if [ -z "$REMOTE" ] || ! git diff --quiet "$REMOTE" "$PLACE"; then
@@ -274,15 +279,12 @@ WORKFLOWS="$(git diff --name-only "$BASE" HEAD -- .github)"
 [ -z "$WORKFLOWS" ] || DRAFT=1
 # Files that change how git or a coding agent treats this repo are read by a
 # person too: attributes (merge and diff drivers) and agent instructions.
-STEERING="$(git diff --name-only "$BASE" HEAD -- ':(glob)**/.gitattributes' AGENTS.md CLAUDE.md .claude .agents)"
+STEERING="$(bash "$GATES_SH" steering "$BASE" HEAD)"
 [ -z "$STEERING" ] || DRAFT=1
 # Upstream names Magister as one of its maintainer's tools. On Magister the
 # agent is Magister, so each new mention in what ships waits for a person, who
 # points it at the native magister-* skills (README, rule 3).
-MAGISTER="$(git diff --text --no-textconv --no-ext-diff -U0 "$BASE" HEAD -- skills tools | awk '
-  /^\+\+\+ / { file = substr($2, 3); next }
-  /^@@/ { split($3, a, ","); line = substr(a[1], 2); next }
-  /^\+/ { l = tolower($0); if (l ~ /magister/ || l ~ /repository.s maintainer|house tool/) print file ":" line ": " substr($0, 2, 160); line++ }')"
+MAGISTER="$(bash "$GATES_SH" mentions "$BASE" HEAD)"
 [ -z "$MAGISTER" ] || DRAFT=1
 KEPT_DESC="$(tr '\n' ' ' <"$REPORT/kept-descriptions.txt")"
 KEPT_REMOVED="$(cat "$REPORT/kept-removed.txt")"
