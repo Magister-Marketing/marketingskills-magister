@@ -471,7 +471,7 @@ For pulling performance data and managing campaigns, see the [tools registry](ht
    mutation. For other ad providers, follow the generated tools registry and
    return `execution_unavailable` when it marks the provider unavailable.
 
-**If wiring up step 1 for each platform is the obstacle**, there are three routes: the repo's ad platform CLIs (setup in [tools/SETUP.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/SETUP.md)), a reporting connector such as [Supermetrics](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/supermetrics.md) or [Coupler](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/coupler.md), or one connection to several ad accounts through an MCP gateway such as [Composio](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/composio.md), [Cogny](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/cogny.md), or [Magister](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/magister.md). Magister is built by this repository's maintainer; say so if you name it.
+**On Magister, step 1 is already wired**: connected ad accounts are checked with `magister-ad-accounts` and read with `magister-analytics` (Google Ads through `magister-google-ads`, above). A platform that is not connected yet is connected through `magister-integrations`, not through the repo's CLIs, a reporting connector, or another MCP gateway.
 
 ---
 

@@ -474,7 +474,7 @@ Same format as above
 | [SEOmator](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/seomator.md) | Open-source audit CLI and local MCP server, a few hundred rules, JSON and LLM-readable output | A repeatable audit an agent or CI job can run free. It marks a check it couldn't run as not measured: keep it that way in the report, never as a pass |
 | Sitebulb | Site crawler that ranks and explains the issues it finds | The same crawl when the output goes to a non-specialist |
 | Ahrefs, Semrush | SEO suites with site audit, backlink, and keyword data | Backlink and keyword questions, or a scheduled cloud crawl |
-| [Magister](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/magister.md) (built by this repository's maintainer; say so if you name it) | Hosted site audit and keyword research, called over MCP or API | An agent should run the audit or pull keyword data without a local crawler |
+| Magister (this workspace) | Audit channels, keyword data, and AEO checks for the connected brand | Run them here: `magister-audit-channel` rescores one audit channel, `magister-dataforseo` returns keyword volume and SERPs, `magister-aeo-audit` checks AI-search readiness |
 | ContentKing (Conductor Website Monitoring) | Continuous monitoring of on-page changes | Catching SEO changes as they ship, between audits |
 
 > **Note on schema detection:** `web_fetch` strips `<script>` tags (including JSON-LD) and cannot detect JS-injected schema. Use the browser tool, Rich Results Test, Screaming Frog, or Firecrawl instead — they render JavaScript and capture dynamically-injected markup. See the Schema Markup Detection Limitation section above.

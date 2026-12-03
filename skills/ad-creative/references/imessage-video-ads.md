@@ -79,6 +79,8 @@ Most iMessage ads fit one of six angles. Pick the angle before writing any copy 
 
 Two ways to produce it, in order of control:
 
+On Magister, neither route runs in the workspace: the sandbox has no network, browser, Playwright, ffmpeg, or Remotion. Make the motion version with `magister-video`, and give the recipe below to the user's developer when they want the coded pipeline.
+
 ### Route 1: Code-based pipeline (full control)
 
 The architecture that produces a convincing result: render the chat as HTML/CSS mimicking the iMessage UI, drive the animation with a timeline script, record it headlessly with Playwright, and assemble audio + end card with ffmpeg.
