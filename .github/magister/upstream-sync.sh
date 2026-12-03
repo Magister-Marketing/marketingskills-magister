@@ -4,9 +4,13 @@
 #
 # Clean merge -> the branch holds the merge, with the fork's own workflows
 #                (upstream's are held back). The PR body has magister-marketing's
-#                network-surface scan. If the scan passed and nothing under
-#                .github changed, it merges itself once its checks pass;
-#                otherwise it is a draft for a person.
+#                network-surface scan. If the scan passed, nothing under .github
+#                changed and no new line in skills/ or tools/ names Magister, it
+#                merges itself once its checks pass; otherwise it is a draft for
+#                a person. Conflicts the layer rule settles mechanically count
+#                as clean, and the PR lists them (resolve-conflicts.py): the
+#                fork's description against upstream's, and an upstream change
+#                to a file the fork removes (removed-upstream-files).
 # Conflicts   -> a draft PR whose head is upstream's tip (with the fork's
 #                workflows), listing the files and
 #                the commands to resolve. When a sync PR with someone's work on
@@ -16,7 +20,8 @@
 # This script runs no code from upstream: it merges, reads files and calls the
 # monorepo's scanner, so it may hold the token.
 #
-# Env: GH_TOKEN (contents, workflows and pull requests on this repo),
+# Env: GH_TOKEN (contents, workflows and pull requests on this repo only;
+#      never a token that can write magister-marketing),
 #      GITHUB_REPOSITORY, MM_DIR (magister-marketing checkout for the scan),
 #      DRY_RUN=1 (print pushes and gh writes instead of doing them).
 set -euo pipefail
@@ -31,6 +36,10 @@ LOG="$(mktemp)"
 # the work tree, and nothing from that branch may run next to the token.
 SCAN_SH="$(mktemp)"
 cp "$HERE/network-scan.sh" "$SCAN_SH"
+RESOLVE_PY="$(mktemp)"
+cp "$HERE/resolve-conflicts.py" "$RESOLVE_PY"
+REPORT="$(mktemp -d)"
+: >"$REPORT/kept-removed.txt"; : >"$REPORT/kept-descriptions.txt"
 # Snapshot the monorepo's scanner too, before any merge or checkout can write
 # into a checkout that sits inside this work tree.
 if [ -n "${MM_DIR:-}" ] && [ -d "$MM_DIR/scripts" ]; then
@@ -103,15 +112,22 @@ fi
 if [ "$merge_ok" = 1 ] && ! git merge-base --is-ancestor "$UP" HEAD; then
   STAGE=upstream
   MSG="Merge upstream $UPSTREAM main ($UP_VERSION) into the Magister fork"
-  if ! bot merge --no-ff --no-edit -m "$MSG" "$UP" >>"$LOG" 2>&1; then
+  if ! bot -c merge.conflictStyle=diff3 merge --no-ff --no-edit -m "$MSG" "$UP" >>"$LOG" 2>&1; then
+    # Settle what the layer rule decides mechanically (main's list of removed
+    # files, main's copy of the resolver), then look at what is left.
+    git show "$BASE:.github/magister/removed-upstream-files" >"$REPORT/removed" 2>/dev/null || : >"$REPORT/removed"
+    U0="$(git diff --name-only --diff-filter=U)"
+    RES_OK=1
+    python3 -I "$RESOLVE_PY" "$REPORT/removed" "$REPORT" || RES_OK=0   # a failure leaves them for a person
     # Held-back workflows conflict every time upstream edits them again. When
     # only .github/workflows conflicts, keep the fork's and finish the merge.
     U="$(git diff --name-only --diff-filter=U)"
-    if [ -n "$U" ] && ! grep -qv '^\.github/workflows/' <<<"$U"; then
+    if [ "$RES_OK" = 1 ] && [ -n "$U0" ] && { [ -z "$U" ] || ! grep -qv '^\.github/workflows/' <<<"$U"; }; then
       hold_back_workflows HEAD
       bot commit -q --no-edit -m "$MSG"
     else
       merge_ok=0
+      : >"$REPORT/kept-removed.txt"; : >"$REPORT/kept-descriptions.txt"
     fi
   fi
   if [ "$merge_ok" = 1 ] && ! git diff --quiet HEAD^1 HEAD -- .github/workflows; then
@@ -136,7 +152,9 @@ elif [ "$merge_ok" = 1 ] && [ "$ON_PR" = 0 ] && [ -n "$REMOTE" ] \
 fi
 
 if [ "$merge_ok" = 0 ]; then
-  CONFLICTS="$(git diff --name-only --diff-filter=U)"
+  # Every file the merge stopped on, including any the resolver settled: the
+  # commands below redo the whole merge.
+  CONFLICTS="${U0:-$(git diff --name-only --diff-filter=U)}"
   git merge --abort 2>/dev/null || true
   if [ -z "$CONFLICTS" ]; then
     echo "The merge failed without conflicts:" >&2; cat "$LOG" >&2; exit 1
@@ -152,7 +170,9 @@ git push origin $BRANCH       # no -f: the next run then merges upstream"
     HEADING="Upstream \`${UP:0:7}\` ($UP_VERSION) conflicts with this PR in $N files"
     CMDS="git fetch origin && git fetch https://github.com/$UPSTREAM.git main
 git checkout -B $BRANCH origin/$BRANCH
-git merge FETCH_HEAD          # resolve, then run the checks in the README
+git -c merge.conflictStyle=diff3 merge FETCH_HEAD
+python3 .github/magister/resolve-conflicts.py .github/magister/removed-upstream-files \"\$(mktemp -d)\"   # settles descriptions and removed files
+# resolve the rest, then run the checks in the README
 git rm -rq --cached .github/workflows && rm -rf .github/workflows \\
   && git checkout HEAD -- .github/workflows   # keep this branch's workflows, not upstream's
 git commit                    # finish the merge
@@ -161,7 +181,9 @@ git push origin $BRANCH       # no -f: keeps the fixes already on this branch"
     HEADING="Upstream \`${UP:0:7}\` ($UP_VERSION) conflicts with main (\`${BASE:0:7}\`) in $N files"
     CMDS="git fetch origin && git fetch https://github.com/$UPSTREAM.git main
 git checkout -B $BRANCH origin/main
-git merge FETCH_HEAD          # resolve, then run the checks in the README
+git -c merge.conflictStyle=diff3 merge FETCH_HEAD
+python3 .github/magister/resolve-conflicts.py .github/magister/removed-upstream-files \"\$(mktemp -d)\"   # settles descriptions and removed files
+# resolve the rest, then run the checks in the README
 git rm -rq --cached .github/workflows && rm -rf .github/workflows \\
   && git checkout origin/main -- .github/workflows   # keep the fork's workflows, not upstream's
 git commit                    # finish the merge
@@ -233,6 +255,16 @@ DRAFT=""
 # This includes .github/magister: the token scripts themselves.
 WORKFLOWS="$(git diff --name-only "$BASE" HEAD -- .github)"
 [ -z "$WORKFLOWS" ] || DRAFT=1
+# Upstream names Magister as one of its maintainer's tools. On Magister the
+# agent is Magister, so each new mention in what ships waits for a person, who
+# points it at the native magister-* skills (README, rule 3).
+MAGISTER="$(git diff -U0 "$BASE" HEAD -- skills tools | awk '
+  /^\+\+\+ / { file = substr($2, 3); next }
+  /^@@/ { split($3, a, ","); line = substr(a[1], 2); next }
+  /^\+/ { if (tolower($0) ~ /magister/) print file ":" line ": " substr($0, 2, 160); line++ }')"
+[ -z "$MAGISTER" ] || DRAFT=1
+KEPT_DESC="$(tr '\n' ' ' <"$REPORT/kept-descriptions.txt")"
+KEPT_REMOVED="$(cat "$REPORT/kept-removed.txt")"
 
 TITLE="Weekly upstream sync: marketingskills $UP_VERSION"
 BODY="Merges upstream \`$UPSTREAM\` main (\`${UP:0:7}\`, $UP_VERSION) into the fork: $BEHIND new upstream commits, merged without conflicts. Opened by the weekly \`magister-upstream-sync\` workflow.
@@ -244,13 +276,16 @@ Upstream changes: $COMPARE
 - magister-marketing network-surface scan (the \`make skills-publish\` gate): $SCAN_ROW
 - The fork's validators and tests run as this PR's checks once it is out of draft (some skip drafts).
 $( [ -n "$WORKFLOWS" ] && printf '\n## Changed under .github (read each before merging)\n\nThe .github scripts and templates from upstream arrive here, as does anything pushed to this branch (workflows are held back). Keep this PR a draft until each file is checked: a workflow that runs on the fork must not use `environment:`, `secrets.` or write `permissions:` (README rule 5).\n\n```\n%s\n```\n' "$WORKFLOWS" || true)
+$( [ -n "$MAGISTER" ] && printf '\n## New lines naming Magister (read each before merging)\n\nOn Magister the agent is Magister. Point each one at the native `magister-*` skill for the job, or remove it (README, rule 3):\n\n```\n%s\n```\n' "$MAGISTER" || true)
+$( [ -n "$KEPT_DESC" ] && printf '\n## Kept the fork'"'"'s descriptions\n\nUpstream changed these descriptions too. The fork'"'"'s short ones were kept and upstream'"'"'s other frontmatter changes taken (README, rule 1): %s\n' "$KEPT_DESC" || true)
+$( [ -n "$KEPT_REMOVED" ] && printf '\n## Upstream changes to files the fork removes\n\nThese stay removed (`.github/magister/removed-upstream-files`):\n\n```\n%s\n```\n' "$KEPT_REMOVED" || true)
 $( [ -n "$HELD" ] && printf '\n## Upstream workflow changes held back\n\nThe fork keeps its own `.github/workflows`; these upstream changes were not brought over:\n\n```\n%s\n```\n' "$HELD" || true)
 $( [ -n "$SCAN" ] && printf '\n## Magisterify before merging\n\nPublishing would refuse these surfaces. Rewrite each one for the hosted runtime (a typed `magister-*` tool, or `execution_unavailable`), push to this branch, and re-run `.github/magister/network-scan.sh`:\n\n```\n%s\n```\n' "$SCAN" || true)
 
 ## Merging
 
 $( if [ -z "$DRAFT" ] && [ "$HUMAN" = 0 ] && [ "$PUSH" = 1 ]; then echo "This PR merges itself (merge commit) once the checks that run on it pass."; elif [ -z "$DRAFT" ] && [ "$HUMAN" = 0 ]; then echo "This PR merges itself after the next upstream change, or merge it by hand with a merge commit."; else echo "Merge with a merge commit once the items above are done."; fi )
-Merging opens the magister-marketing pin-bump PR, which is where the Magister layer is checked on a lane; nothing ships until that PR runs \`make skills-publish\`."
+Merging ships nothing. Then open the magister-marketing pin bump from a laptop (\`bash .github/magister/pin-bump.sh\`, README \"Pin bump\"); the Magister layer is checked on a lane there, and nothing reaches machines until \`make skills-publish\`."
 
 # Put an open PR back in draft before its branch changes, if it must be one.
 IS_DRAFT=""
@@ -344,6 +379,9 @@ Validate Agent Skill did not pass on this head, so this sync was not merged. A d
     fi
     # Merge only the commit that was checked: a push in the meantime stops it.
     gh pr merge "$PR_NUM" -R "$REPO" --merge --match-head-commit "$HEAD_SHA"
+    # Nothing in Actions can write magister-marketing: say what comes next.
+    MERGED="$(gh pr view "$PR_NUM" -R "$REPO" --json mergeCommit --jq '.mergeCommit.oid // empty')"
+    gh pr comment "$PR_NUM" -R "$REPO" --body "Merged into main${MERGED:+ at \`${MERGED:0:7}\`}. Next, from a laptop with a magister-marketing login: \`bash .github/magister/pin-bump.sh\` in a full-history checkout of this repo's main opens the magister-marketing pin-bump PR (README, \"Pin bump\")."
   fi
 fi
 [ "$DRY" = 1 ] && printf '%s\n' "$BODY"

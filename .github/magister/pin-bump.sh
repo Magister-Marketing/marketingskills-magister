@@ -2,12 +2,16 @@
 # Open (or refresh) one draft PR on magister-marketing that points the
 # magister-marketingskills submodule at this fork's main.
 #
-# Run from the root of a full-history marketingskills-magister checkout.
-# Env: GH_TOKEN (contents and pull requests on magister-marketing),
-#      NEW_SHA (default: HEAD), MM_REPO, DRY_RUN=1.
+# Run it from a laptop, from the root of a full-history marketingskills-magister
+# checkout of main, after the fork's main moves. It never runs in Actions: no
+# token stored in this public repo may write magister-marketing.
+# Env: GH_TOKEN (default: `gh auth token`; contents and pull requests on
+#      magister-marketing), NEW_SHA (default: HEAD), MM_REPO, DRY_RUN=1.
 # Merging the PR ships nothing: skills reach machines only through
 # `make skills-publish`, after the lane check the PR body lists.
 set -euo pipefail
+GH_TOKEN="${GH_TOKEN:-$(gh auth token)}"
+export GH_TOKEN
 
 MM_REPO="${MM_REPO:-Magister-Marketing/magister-marketing}"
 FORK_REPO="${GITHUB_REPOSITORY:-Magister-Marketing/marketingskills-magister}"
@@ -70,7 +74,7 @@ TITLE="Bump marketing skills to marketingskills-magister ${NEW:0:7}"
 BODY="$(cat <<EOF
 ## Summary
 
-Points the \`$SUB\` submodule at [\`${NEW:0:7}\`](https://github.com/$FORK_REPO/commit/$NEW), the current \`main\` of [$FORK_REPO](https://github.com/$FORK_REPO). Opened by the fork's \`magister-pin-bump\` workflow when its \`main\` moved. It replaces \`${OLD_MAIN:0:7}\`: $NCOMMITS commits, [compare](https://github.com/$FORK_REPO/compare/$OLD_MAIN...$NEW).
+Points the \`$SUB\` submodule at [\`${NEW:0:7}\`](https://github.com/$FORK_REPO/commit/$NEW), the current \`main\` of [$FORK_REPO](https://github.com/$FORK_REPO). Opened by the fork's \`.github/magister/pin-bump.sh\` after its \`main\` moved. It replaces \`${OLD_MAIN:0:7}\`: $NCOMMITS commits, [compare](https://github.com/$FORK_REPO/compare/$OLD_MAIN...$NEW).
 
 - Skills changed: ${SKILLS_CHANGED:-none}
 - Skills added: ${ADDED:-none}
