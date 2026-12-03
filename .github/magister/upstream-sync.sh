@@ -170,8 +170,11 @@ git push origin $BRANCH       # no -f: the next run then merges upstream"
     HEADING="Upstream \`${UP:0:7}\` ($UP_VERSION) conflicts with this PR in $N files"
     CMDS="git fetch origin && git fetch https://github.com/$UPSTREAM.git main
 git checkout -B $BRANCH origin/$BRANCH
+T=\"\$(mktemp -d)\"           # main's resolver, copied out first: never run code from the merge
+git show origin/main:.github/magister/resolve-conflicts.py >\"\$T/r.py\"
+git show origin/main:.github/magister/removed-upstream-files >\"\$T/removed\"
 git -c merge.conflictStyle=diff3 merge FETCH_HEAD
-python3 .github/magister/resolve-conflicts.py .github/magister/removed-upstream-files \"\$(mktemp -d)\"   # settles descriptions and removed files
+python3 -I \"\$T/r.py\" \"\$T/removed\" \"\$T\"   # settles descriptions and removed files
 # resolve the rest, then run the checks in the README
 git rm -rq --cached .github/workflows && rm -rf .github/workflows \\
   && git checkout HEAD -- .github/workflows   # keep this branch's workflows, not upstream's
@@ -181,8 +184,11 @@ git push origin $BRANCH       # no -f: keeps the fixes already on this branch"
     HEADING="Upstream \`${UP:0:7}\` ($UP_VERSION) conflicts with main (\`${BASE:0:7}\`) in $N files"
     CMDS="git fetch origin && git fetch https://github.com/$UPSTREAM.git main
 git checkout -B $BRANCH origin/main
+T=\"\$(mktemp -d)\"           # main's resolver, copied out first: never run code from the merge
+git show origin/main:.github/magister/resolve-conflicts.py >\"\$T/r.py\"
+git show origin/main:.github/magister/removed-upstream-files >\"\$T/removed\"
 git -c merge.conflictStyle=diff3 merge FETCH_HEAD
-python3 .github/magister/resolve-conflicts.py .github/magister/removed-upstream-files \"\$(mktemp -d)\"   # settles descriptions and removed files
+python3 -I \"\$T/r.py\" \"\$T/removed\" \"\$T\"   # settles descriptions and removed files
 # resolve the rest, then run the checks in the README
 git rm -rq --cached .github/workflows && rm -rf .github/workflows \\
   && git checkout origin/main -- .github/workflows   # keep the fork's workflows, not upstream's
