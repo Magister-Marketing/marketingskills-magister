@@ -25,6 +25,17 @@
 #      GITHUB_REPOSITORY, MM_DIR (magister-marketing checkout for the scan),
 #      DRY_RUN=1 (print pushes and gh writes instead of doing them).
 set -euo pipefail
+# Upstream's in-tree .gitattributes must not change how its content merges or
+# diffs here (a merge=union driver merges a conflict silently; -diff hides added
+# lines from the Magister gate): read attributes from the empty tree.
+# GIT_ATTR_SOURCE needs git 2.40.
+EMPTY_TREE=4b825dc642cb6eb9a060e54bf8d69288fbee4904
+export GIT_ATTR_SOURCE="$EMPTY_TREE"
+GIT_V="$(git version | awk '{print $3}')"
+if [ "$(printf '%s\n2.40.0\n' "$GIT_V" | sort -V | head -1)" != 2.40.0 ]; then
+  echo "git $GIT_V is older than 2.40 and ignores GIT_ATTR_SOURCE; refusing to sync." >&2
+  exit 1
+fi
 
 UPSTREAM="${UPSTREAM_REPO:-coreyhaines31/marketingskills}"
 REPO="${GITHUB_REPOSITORY:?}"
@@ -261,13 +272,17 @@ DRAFT=""
 # This includes .github/magister: the token scripts themselves.
 WORKFLOWS="$(git diff --name-only "$BASE" HEAD -- .github)"
 [ -z "$WORKFLOWS" ] || DRAFT=1
+# Files that change how git or a coding agent treats this repo are read by a
+# person too: attributes (merge and diff drivers) and agent instructions.
+STEERING="$(git diff --name-only "$BASE" HEAD -- ':(glob)**/.gitattributes' AGENTS.md CLAUDE.md .claude .agents)"
+[ -z "$STEERING" ] || DRAFT=1
 # Upstream names Magister as one of its maintainer's tools. On Magister the
 # agent is Magister, so each new mention in what ships waits for a person, who
 # points it at the native magister-* skills (README, rule 3).
-MAGISTER="$(git diff -U0 "$BASE" HEAD -- skills tools | awk '
+MAGISTER="$(git diff --text --no-textconv --no-ext-diff -U0 "$BASE" HEAD -- skills tools | awk '
   /^\+\+\+ / { file = substr($2, 3); next }
   /^@@/ { split($3, a, ","); line = substr(a[1], 2); next }
-  /^\+/ { if (tolower($0) ~ /magister/) print file ":" line ": " substr($0, 2, 160); line++ }')"
+  /^\+/ { l = tolower($0); if (l ~ /magister/ || l ~ /repository.s maintainer|house tool/) print file ":" line ": " substr($0, 2, 160); line++ }')"
 [ -z "$MAGISTER" ] || DRAFT=1
 KEPT_DESC="$(tr '\n' ' ' <"$REPORT/kept-descriptions.txt")"
 KEPT_REMOVED="$(cat "$REPORT/kept-removed.txt")"
@@ -286,7 +301,8 @@ Upstream changes: $COMPARE
 - magister-marketing network-surface scan (the \`make skills-publish\` gate): $SCAN_ROW
 - The fork's validators and tests run as this PR's checks once it is out of draft (some skip drafts).
 $( [ -n "$WORKFLOWS" ] && printf '\n## Changed under .github (read each before merging)\n\nThe .github scripts and templates from upstream arrive here, as does anything pushed to this branch (workflows are held back). Keep this PR a draft until each file is checked: a workflow that runs on the fork must not use `environment:`, `secrets.` or write `permissions:` (README rule 5).\n\n```\n%s\n```\n' "$WORKFLOWS" || true)
-$( [ -n "$MAGISTER" ] && printf '\n## New lines naming Magister (read each before merging)\n\nOn Magister the agent is Magister. Point each one at the native `magister-*` skill for the job, or remove it (README, rule 3):\n\n```\n%s\n```\n' "$MAGISTER" || true)
+$( [ -n "$STEERING" ] && printf '\n## Changed git attributes or agent instructions (read each before merging)\n\n```\n%s\n```\n' "$STEERING" || true)
+$( [ -n "$MAGISTER" ] && printf '\n## New lines naming Magister or a house tool (read each before merging)\n\nOn Magister the agent is Magister, and the maintainer'"'"'s other tools are built in. Point each one at the native `magister-*` skill for the job, or remove it (README, rule 3):\n\n```\n%s\n```\n' "$MAGISTER" || true)
 $( [ -n "$KEPT_DESC" ] && printf '\n## Kept the fork'"'"'s descriptions\n\nUpstream changed these descriptions too. The fork'"'"'s short ones were kept and upstream'"'"'s other frontmatter changes taken (README, rule 1): %s\n' "$KEPT_DESC" || true)
 $( [ -n "$KEPT_REMOVED" ] && printf '\n## Upstream changes to files the fork removes\n\nThese stay removed (`.github/magister/removed-upstream-files`):\n\n```\n%s\n```\n' "$KEPT_REMOVED" || true)
 $( [ -n "$HELD" ] && printf '\n## Upstream workflow changes held back\n\nThe fork keeps its own `.github/workflows`; these upstream changes were not brought over:\n\n```\n%s\n```\n' "$HELD" || true)
@@ -295,7 +311,7 @@ $( [ -n "$SCAN" ] && printf '\n## Magisterify before merging\n\nPublishing would
 ## Merging
 
 $( if [ -z "$DRAFT" ] && [ "$HUMAN" = 0 ] && [ "$PUSH" = 1 ]; then echo "This PR merges itself (merge commit) once the checks that run on it pass."; elif [ -z "$DRAFT" ] && [ "$HUMAN" = 0 ]; then echo "This PR merges itself after the next upstream change, or merge it by hand with a merge commit."; else echo "Merge with a merge commit once the items above are done."; fi )
-Merging ships nothing. Then open the magister-marketing pin bump from a laptop (\`bash .github/magister/pin-bump.sh\`, README \"Pin bump\"); the Magister layer is checked on a lane there, and nothing reaches machines until \`make skills-publish\`."
+Merging ships nothing. Then bump the pin in magister-marketing (\`make skills-pin\` there, README \"Pin bump\"); the Magister layer is checked on a lane there, and nothing reaches machines until \`make skills-publish\`."
 
 # Put an open PR back in draft before its branch changes, if it must be one.
 IS_DRAFT=""
@@ -391,7 +407,7 @@ Validate Agent Skill did not pass on this head, so this sync was not merged. A d
     gh pr merge "$PR_NUM" -R "$REPO" --merge --match-head-commit "$HEAD_SHA"
     # Nothing in Actions can write magister-marketing: say what comes next.
     MERGED="$(gh pr view "$PR_NUM" -R "$REPO" --json mergeCommit --jq '.mergeCommit.oid // empty')"
-    gh pr comment "$PR_NUM" -R "$REPO" --body "Merged into main${MERGED:+ at \`${MERGED:0:7}\`}. Next, from a laptop with a magister-marketing login: \`bash .github/magister/pin-bump.sh\` in a full-history checkout of this repo's main opens the magister-marketing pin-bump PR (README, \"Pin bump\")."
+    gh pr comment "$PR_NUM" -R "$REPO" --body "Merged into main${MERGED:+ at \`${MERGED:0:7}\`}. Next: bump the pin in a magister-marketing worktree with \`make skills-pin\`, then test it on a lane and open the PR there (README, \"Pin bump\")."
   fi
 fi
 [ "$DRY" = 1 ] && printf '%s\n' "$BODY"

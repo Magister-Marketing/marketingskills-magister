@@ -3,7 +3,7 @@
 This repo is the Magister fork of [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills). It is the source of truth for the marketing skills Magister ships: upstream plus a Magister layer. magister-marketing pins it as the `magister-marketingskills` submodule, and `make skills-publish` there ships the pinned commit to every project machine.
 
 ```
-coreyhaines31/marketingskills ──weekly sync PR──▶ marketingskills-magister ──pin-bump PR (laptop)──▶ magister-marketing ──make skills-publish──▶ machines
+coreyhaines31/marketingskills ──weekly sync PR──▶ marketingskills-magister ──make skills-pin + PR──▶ magister-marketing ──make skills-publish──▶ machines
             ▲                                                │
             └────────── "better in general" changes, as reviewed upstream PRs ──┘
 ```
@@ -15,7 +15,7 @@ coreyhaines31/marketingskills ──weekly sync PR──▶ marketingskills-magi
 | Anything new upstream | upstream | Weekly sync PR here (`magister-upstream-sync.yml`) |
 | Magister-only: `BRAND.md`, the `magister-library` instructions, `magister-*` tool routes and proxy endpoints, "no raw network" rewrites (`execution_unavailable`), short catalog descriptions | this fork | Stays here |
 | Better for everyone: a sharper rule, less overlap between skills | this fork first, then upstream | A hand-written PR to upstream in upstream's voice, without the Magister specifics. Once it merges, the next sync replaces the fork's copy with upstream's wording |
-| This fork's `main` moved | this fork | Pin-bump PR on magister-marketing, opened from a laptop with `pin-bump.sh` (no Actions job can write magister-marketing) |
+| This fork's `main` moved | this fork | A pin-bump PR on magister-marketing, made there with `make skills-pin` (no Actions job can write magister-marketing) |
 | Magister-only skills, such as `outbound-prospecting` and the `magister-*` integrations | magister-marketing `skills/` | Not part of this sync |
 
 ## Weekly sync (Mondays 16:00 UTC, or Actions → "Magister upstream sync" → Run workflow)
@@ -26,8 +26,9 @@ coreyhaines31/marketingskills ──weekly sync PR──▶ marketingskills-magi
 - **Conflicts the layer rule settles mechanically count as clean** (`resolve-conflicts.py`), and the PR lists them:
   - a skill's frontmatter where the only conflict is the fork's description against upstream's: the fork's description stays and upstream's version is taken (rule 1);
   - an upstream change to a file the fork removes on purpose, listed in `removed-upstream-files`: it stays removed.
-- **Clean merge, scan passed, nothing under `.github` changed, no new line in `skills/` or `tools/` naming Magister, nobody pushed to the PR:** the PR waits for the checks that run on it, then merges itself with a merge commit and comments with the pin-bump command. If a check fails, it goes back to draft with a comment, and the run fails so it shows in Actions.
-- **Otherwise the PR waits for a person:** a draft when the network-surface scan (the `make skills-publish` gate) lists surfaces to Magisterify or could not run, when anything under `.github` changed (upstream's scripts and templates, or a push), or when upstream added a line naming Magister (rule 3).
+- **Clean merge, scan passed, nothing under `.github` changed, no change to `.gitattributes` or agent instructions (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`), no new line in `skills/` or `tools/` naming Magister or a house tool, nobody pushed to the PR:** the PR waits for the checks that run on it, then merges itself with a merge commit and comments with the next step. If a check fails, it goes back to draft with a comment, and the run fails so it shows in Actions.
+- **Otherwise the PR waits for a person:** a draft when the network-surface scan (the `make skills-publish` gate) lists surfaces to Magisterify or could not run, when anything under `.github` changed (upstream's scripts and templates, or a push), when upstream changed `.gitattributes` or an agent-instruction file, or when upstream added a line naming Magister or a house tool (rule 3).
+- **Upstream's `.gitattributes` never applies to the sync.** It merges and diffs with attributes read from the empty tree (`GIT_ATTR_SOURCE`, git 2.40 or newer), so a `merge=union` or `-diff` rule cannot merge a conflict silently or hide added lines from the Magister check.
 - **Conflicts:** a draft PR whose head is upstream's tip plus the fork's workflows, listing the conflicting files and the commands to resolve them.
 - **A sync PR a person pushed to** is built on, so their work is kept. If merging into it conflicts, the run leaves the branch alone and comments once with the commands. A branch with only the bot's commits is rebuilt from `main`. One with a person's commits and no open PR stops the run.
 - Merging into the fork's `main` ships nothing. The pin-bump PR on magister-marketing is where the Magister layer is checked on a lane, and `make skills-publish` is what reaches machines.
@@ -45,21 +46,21 @@ Take upstream's content and keep the Magister layer.
    ```bash
    bash .github/magister/network-scan.sh <path to a magister-marketing checkout>
    ```
-7. Run `./validate-skills.sh`, `node scripts/check-versions.mjs --base origin/main` and `bash tests/run-regression.sh`.
+7. Run `./validate-skills.sh`, `node scripts/check-versions.mjs --base origin/main` and `bash tests/run-regression.sh`. A change to the sync itself also runs `python3 -m unittest discover -s .github/magister -p 'test_*.py'` (the "Magister sync tests" workflow).
 8. Merge the PR with a merge commit, never a squash, so the next sync starts from this merge.
 
 ## Pin bump
 
-After the fork's `main` moves (a sync merged itself, or a person merged a PR), open the magister-marketing pin bump from a laptop signed in to `gh` with access to magister-marketing:
+After the fork's `main` moves (a sync merged itself, or a person merged a PR), bump the pin from magister-marketing, with its own code:
 
 ```bash
-git checkout main && git pull
-bash .github/magister/pin-bump.sh        # DRY_RUN=1 to preview
+make skills-pin                      # fetches this fork, checks out its main tip, stages the gitlink
+ALLOW_SUBMODULE=1 git commit -m "Bump marketing skills to <sha>"
 ```
 
-It opens or refreshes the draft PR `bump/marketingskills-magister` on magister-marketing, listing the changed, added and removed skills. Nothing ships until someone runs the dev cycle in its body: a lane test, `make skills-check`, the merge train, then `make skills-publish`. A removed or renamed skill needs gateway slug aliases and a `focus_skills` migration first.
+Then the dev cycle there (`AGENTS.md`): a lane test of the changed skills, `make agent-network-inventory-check` and `make agent-skill-selection-check` (the catalog must stay `tier=full`), a PR with the evidence, the merge train, then `make skills-publish`. A removed or renamed skill needs gateway slug aliases and a `focus_skills` migration first.
 
-It runs from a laptop on purpose. A token that could open that PR from Actions could also push to magister-marketing's `main`, which every deploy reads, and it would sit in a public repo's Actions next to third-party content every week.
+Nothing in this repo opens that PR. A token that could open it from Actions could also push to magister-marketing's `main`, which every deploy reads; and a script from this public repo, run on a laptop signed in to magister-marketing, would be code from here running next to that login.
 
 ## One-time setup, in this order
 
