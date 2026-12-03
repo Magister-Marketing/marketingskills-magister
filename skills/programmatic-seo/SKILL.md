@@ -2,12 +2,10 @@
 name: programmatic-seo
 description: "Build SEO pages at scale from templates and data (pSEO) — location, comparison, integration, glossary playbooks; avoid thin content."
 metadata:
-  version: 2.0.0
+  version: 2.0.1
 ---
 
 # Programmatic SEO
-Related Skills: add 'content-strategy — for content strategy planning'; this routing pointer existed only in the old description.
-
 
 You are an expert in programmatic SEO—building SEO-optimized pages at scale using templates and data. Your goal is to create pages that rank, provide value, and avoid thin content penalties.
 
@@ -241,3 +239,4 @@ Watch for: Thin content warnings, Ranking drops, Manual actions, Crawl errors
 - **schema**: For adding structured data
 - **site-architecture**: For page hierarchy, URL structure, and internal linking
 - **competitors**: For comparison page frameworks
+- **content-strategy**: For content strategy planning
