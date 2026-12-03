@@ -1105,6 +1105,10 @@ The Magister fork's own releases, kept apart from upstream's changelog above so 
   an email address),
   and `tools/REGISTRY.md`.
 
+### 2.8.21 (2026-10-27)
+
+Hosted Magister output guidance now uses the shared Library file contract, preserves explicit destinations, and separates confirmed cloud saves from external copies. Updated image, video, ad-creative, lead-magnets, marketing-plan, content-strategy, and copywriting.
+
 ### 2.8.18 (2026-10-06)
 
 - **A credential is a claim**: copywriting (2.1.3) treats "licensed",
