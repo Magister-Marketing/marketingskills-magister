@@ -29,7 +29,9 @@ from pathlib import Path
 
 SKILL_MD = re.compile(r"^skills/[^/]+/SKILL\.md$")
 BLOCK_SCALAR = {">", "|", ">-", "|-", ">+", "|+"}
-KEY_LINE = re.compile(r"^\s*[A-Za-z_][\w-]*:")
+# The next frontmatter key: at column 0, and a colon followed by a space or
+# the end of the line (so neither an indented continuation nor "https://...").
+KEY_LINE = re.compile(r"^[A-Za-z_][\w-]*:(\s|$)")
 
 
 def git(*args: str) -> str:
@@ -54,9 +56,16 @@ def description_index(lines: list[str]) -> int | None:
     if len(found) != 1:
         return None
     i = found[0]
-    if lines[i].split(":", 1)[1].strip() in BLOCK_SCALAR:
+    value = lines[i].split(":", 1)[1].strip()
+    if value in BLOCK_SCALAR:
         return None
-    # A continuation line after it inside the hunk means a multi-line value.
+    # A quoted value must close on its own line.
+    for quote in ('"', "'"):
+        if value.startswith(quote) and (
+            len(value) < 2 or not value.endswith(quote) or value.endswith("\\" + quote)
+        ):
+            return None
+    # Anything but the next key after it inside the hunk is a continuation.
     if i + 1 < len(lines) and not KEY_LINE.match(lines[i + 1]):
         return None
     return i
@@ -123,7 +132,7 @@ def main() -> int:
     kept_removed: list[str] = []
     kept_descriptions: list[str] = []
     for path, stages in sorted(unmerged().items()):
-        if path in removed and 2 not in stages and 3 in stages:
+        if path in removed and stages == {1, 3}:  # deleted here, modified upstream
             git("rm", "-q", "-f", "--", path)
             kept_removed.append(path)
         elif SKILL_MD.match(path) and stages == {1, 2, 3}:
