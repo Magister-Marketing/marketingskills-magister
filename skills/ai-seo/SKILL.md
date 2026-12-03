@@ -73,7 +73,7 @@ Gather this context (ask if not provided):
 | Platform | How It Works | Source Selection | Check you're in |
 |----------|-------------|----------------|-----------------|
 | **Google AI Overviews** | Summarizes top-ranking pages | Strong correlation with traditional rankings | Google's index (Search Console) |
-| **ChatGPT (with search)** | OAI-SearchBot plus third-party search providers OpenAI doesn't name | Draws from wider range, not just top-ranked | Bing's index (Bing Webmaster Tools) helps; OAI-SearchBot must be allowed |
+| **ChatGPT (with search)** | OAI-SearchBot plus third-party search providers (OpenAI's help links Microsoft's privacy statement for them) | Draws from wider range, not just top-ranked | Bing's index (Bing Webmaster Tools) helps; OAI-SearchBot must be allowed |
 | **Perplexity** | Own index (PerplexityBot); always cites sources with links | Favors authoritative, recent, well-structured content | Its own index: allow PerplexityBot |
 | **Gemini** | Google's AI assistant | Pulls from Google index + Knowledge Graph | Google's index (Search Console) |
 | **Copilot** | Bing-powered AI search | Bing index + authoritative sources | Bing's index (Bing Webmaster Tools) |
@@ -186,11 +186,11 @@ For each priority page, verify:
 Audit AI user agents by purpose, in robots.txt and at your CDN or firewall. Search-discovery, user-triggered retrieval, model-training, and product-control tokens are not interchangeable:
 
 - **Search discovery:** `OAI-SearchBot` (ChatGPT search), `Claude-SearchBot`, `PerplexityBot`, `meta-webindexer` (Meta AI), and the search crawlers that feed answer products: `Googlebot` (Search, AI Overviews and AI Mode), `Bingbot` (Bing and Copilot) and `Applebot` (Siri and Spotlight)
-- **User-triggered retrieval:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`, and `meta-externalfetcher`. OpenAI says robots.txt "may not apply" to ChatGPT-User and Perplexity says Perplexity-User "generally ignores" it; Claude-User obeys it
-- **Potential model training:** `GPTBot`, `ClaudeBot`, `meta-externalagent`, `Applebot-Extended`, and `CCBot`
-- **Google product control:** `Google-Extended` controls certain Gemini training and grounding uses of content Google already crawls, such as grounding in the Gemini app; it does not affect Google Search inclusion or ranking, AI Overviews or AI Mode
+- **User-triggered retrieval:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`, `Google-Agent`, and `meta-externalfetcher`. OpenAI says robots.txt "may not apply" to ChatGPT-User, Perplexity says Perplexity-User "generally ignores" it, and Google says its user-triggered fetchers "generally ignore" it; Claude-User obeys it
+- **Potential model training:** `GPTBot`, `ClaudeBot`, `CCBot`, `meta-externalagent` (Meta also uses it to index content for its products), and `Applebot-Extended` (a control token, not a crawler: Applebot does the crawling)
+- **Google product control:** `Google-Extended` controls certain Gemini training and grounding uses of content Google already crawls: training for Gemini Apps and the Vertex AI API for Gemini, and grounding in those and in Vertex AI's Grounding with Google Search; it does not affect Google Search inclusion or ranking, AI Overviews or AI Mode
 
-Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and its training block also stops Googlebot, Applebot and Bingbot. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
+Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and a training block, including the older "Block AI bots" setting, also stops Googlebot, Applebot and Bingbot. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
 
 ---
 
