@@ -2,7 +2,7 @@
 name: ai-seo
 description: "Optimize for AI search (AEO/GEO/LLMO) — get cited in AI Overviews, ChatGPT, Perplexity, Claude answers; llms.txt, OKF, extractable structure."
 metadata:
-  version: 2.12.7
+  version: 2.12.8
 ---
 
 # AI SEO
@@ -73,11 +73,11 @@ Gather this context (ask if not provided):
 | Platform | How It Works | Source Selection | Check you're in |
 |----------|-------------|----------------|-----------------|
 | **Google AI Overviews** | Summarizes top-ranking pages | Strong correlation with traditional rankings | Google's index (Search Console) |
-| **ChatGPT (with search)** | Searches web, cites sources | Draws from wider range, not just top-ranked | A Bing-based index (Bing Webmaster Tools) |
-| **Perplexity** | Always cites sources with links | Favors authoritative, recent, well-structured content | Its own index plus Google's |
+| **ChatGPT (with search)** | OAI-SearchBot plus third-party search providers (OpenAI's help links Microsoft's privacy statement for them) | Draws from wider range, not just top-ranked | Bing's index (Bing Webmaster Tools) helps; OAI-SearchBot must be allowed |
+| **Perplexity** | Own index (PerplexityBot); always cites sources with links | Favors authoritative, recent, well-structured content | Its own index: allow PerplexityBot |
 | **Gemini** | Google's AI assistant | Pulls from Google index + Knowledge Graph | Google's index (Search Console) |
 | **Copilot** | Bing-powered AI search | Bing index + authoritative sources | Bing's index (Bing Webmaster Tools) |
-| **Claude** | Brave Search (when enabled) | Training data + Brave search results | Brave's index (search at search.brave.com; request a crawl at search.brave.com/submit-url) |
+| **Claude** | Web search (Brave Search among its providers) plus Claude-SearchBot | Training data + search results | Brave's index (search at search.brave.com; request a crawl at search.brave.com/submit-url) |
 
 **Check the index first.** An engine can't cite a page its search index doesn't hold, so before any content work, confirm the priority pages appear in the index behind each engine the user cares about. Sites that only ever submitted to Google are often missing from Bing and Brave. For how each platform selects sources and what to optimize per platform, see [references/platform-ranking-factors.md](references/platform-ranking-factors.md).
 
@@ -183,14 +183,14 @@ For each priority page, verify:
 
 ### Step 4: AI Bot Access Check
 
-Audit AI user agents by purpose. Search-discovery, user-triggered retrieval, model-training, and product-control tokens are not interchangeable:
+Audit AI user agents by purpose, in robots.txt and at your CDN or firewall. Search-discovery, user-triggered retrieval, model-training, and product-control tokens are not interchangeable:
 
-- **Search discovery:** `OAI-SearchBot` (ChatGPT), `PerplexityBot`, `Claude-SearchBot`, `meta-webindexer` (Meta AI), and the conventional search crawlers that feed an answer product
-- **User-triggered retrieval:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`, and `meta-externalfetcher`; vendor handling can differ from automatic crawlers, so verify the current documentation
-- **Potential model training:** `GPTBot`, `ClaudeBot`, and `meta-externalagent`
-- **Google product control:** `Google-Extended` controls certain Gemini training and grounding uses of content Google already crawls; it does not affect Google Search inclusion or ranking
+- **Search discovery:** `OAI-SearchBot` (ChatGPT search), `Claude-SearchBot`, `PerplexityBot`, `meta-webindexer` (Meta AI), and the search crawlers that feed answer products: `Googlebot` (Search, AI Overviews and AI Mode), `Bingbot` (Bing and Copilot) and `Applebot` (Siri and Spotlight)
+- **User-triggered retrieval:** `ChatGPT-User`, `Claude-User`, `Perplexity-User`, `Google-Agent`, and `meta-externalfetcher`. OpenAI says robots.txt "may not apply" to ChatGPT-User, Perplexity says Perplexity-User "generally ignores" it, and Google says its user-triggered fetchers "generally ignore" it; Claude-User obeys it
+- **Potential model training:** `GPTBot`, `ClaudeBot`, `CCBot`, `meta-externalagent` (Meta also uses it to index content for its products), and `Applebot-Extended` (a control token, not a crawler: Applebot does the crawling)
+- **Google product control:** `Google-Extended` controls certain Gemini training and grounding uses of content Google already crawls: training for Gemini Apps and the Vertex AI API for Gemini, and grounding in those and in Vertex AI's Grounding with Google Search; it does not affect Google Search inclusion or ranking, AI Overviews or AI Mode
 
-Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
+Default to one wildcard (`User-agent: *`) rule that allows agents, and add named groups only for deliberate exceptions such as a training opt-out; an allowlist of named crawlers silently excludes agent search APIs that run their own crawlers, and a named group replaces the `*` rules for that bot. Check each relevant user-agent group and any WAF or CDN rules separately: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and a training block, including the older "Block AI bots" setting, also stops Googlebot, Applebot and Bingbot. A publisher can allow search discovery while disallowing model-development crawlers; do not infer that blocking a training crawler necessarily blocks citations. See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full robots.txt configuration.
 
 ---
 

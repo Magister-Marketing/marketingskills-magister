@@ -6,7 +6,7 @@ Current versions of all skills. Agents can compare against local versions to che
 |-------|---------|--------------|
 | ab-testing | 2.0.7 | 2026-11-09 |
 | ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.12.7 | 2026-11-19 |
+| ai-seo | 2.12.8 | 2026-12-03 |
 | analytics | 2.3.3 | 2026-11-25 |
 | aso | 2.1.0 | 2026-11-23 |
 | attribution | 1.1.10 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.29 (2026-12-03)
+
+- **ai-seo** (2.12.7 → 2.12.8): crawler advice names what each crawler feeds. Googlebot (Search, AI Overviews and AI Mode), Bingbot (Bing and Copilot) and Applebot (Siri and Spotlight) are listed as search discovery beside OAI-SearchBot, Claude-SearchBot, PerplexityBot and meta-webindexer; Google-Agent joins the user-triggered fetchers (Google says they generally ignore robots.txt); CCBot and Applebot-Extended (a control token, not a crawler) join the training list, and meta-externalagent is noted as also indexing for Meta's products. Google-Extended covers Gemini training and grounding in Gemini Apps and Vertex AI, not AI Overviews or AI Mode. The reference gains a per-engine table of search, user-triggered and training crawlers, a training-vs-search note with OpenAI's and Anthropic's IP-range advice, and a robots.txt example that follows the skill's own rule (one `*` group, named groups only for opt-outs, which now include CCBot and Applebot-Extended). Adds the CDN half of crawler access: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and a training block (new options or the older "Block AI bots" setting) also stops Googlebot, Applebot and Bingbot. ChatGPT search is described as OpenAI describes it (OAI-SearchBot plus third-party providers; its help page points to Microsoft's and Shopify's privacy policies, and studies split on how closely citations track Bing), Perplexity as searching its own index, and Claude as web search with Brave among its providers plus Claude-SearchBot, instead of "a Bing-based index", "its own index plus Google's" and "Brave Search (when enabled)".
 
 ### 2.14.28 (2026-11-23)
 
