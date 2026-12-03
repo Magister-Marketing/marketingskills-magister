@@ -33,14 +33,17 @@ test('normal profiles and legitimate filter non-matches still return success', (
   const success = run('stargazers',200)
   assert.equal(success.status,0,success.stderr)
   assert.equal(JSON.parse(success.stdout).users[0].login,'alice')
-  const filtered = run('watchers',200,['--with-company'])
+  const filtered = run('watchers',200,['--with-blog'])   // the fixture profile has no blog
   assert.equal(filtered.status,0,filtered.stderr)
-  assert.equal(JSON.parse(filtered.stdout).users[0].login,'alice')
+  assert.equal(JSON.parse(filtered.stdout).count,0)
 })
 // Magister fork: GitHub's Acceptable Use Policies forbid emailing the users these
 // lists return, so --with-email is refused before any request (prospecting 1.1.2).
 test('--with-email is refused before any request', () => {
-  const refused = run('watchers',200,['--with-email'])
+  const source = `global.fetch = async () => { process.stderr.write('UNEXPECTED_REQUEST'); process.exit(9) };
+    process.argv = ['node', ${JSON.stringify(cli)}, 'watchers', 'owner/repo', '--enrich', '--with-email']; require(${JSON.stringify(cli)});`
+  const refused = spawnSync(process.execPath, ['-e', source], {encoding:'utf8', env:{...process.env,GITHUB_TOKEN:'fixture-key'}})
+  assert.equal(refused.stderr.includes('UNEXPECTED_REQUEST'), false, 'a request was made')
   assert.equal(refused.status,2,refused.stdout)
   assert.match(JSON.parse(refused.stdout).error,/--with-email was removed/)
 })
