@@ -2,6 +2,8 @@
 
 Where each stage's evidence comes from. The skill is tool-agnostic for search and traffic data: use whatever the user has, but keep one vendor per curve. Social posts come from ScrapeCreators or Apify. Free sources go first. Quote a paid call's cost before making it, and keep a running total against the cap.
 
+**What a run costs.** Quick mode can stay at $0 if it uses only the bundled script and manual checks. A full teardown's paid calls (traffic history, keywords by URL, backlinks, ad and social pulls) should be quoted as a range before the first paid call, then tracked against the cap (default $5). Tell the user the expected paid-call count and a dollar range for this target before Stage 2. If the range would exceed the cap, switch to Quick or ask to raise it. The typical range is left blank until it is filled in from a measured run on a named site, with the actual vendor cost recorded. Do not guess a figure.
+
 ## Contents
 - The bundled script
 - Free sources
@@ -84,10 +86,9 @@ Use the prompt tracker the user has connected. It gives share of voice and citat
 | Option | Notes |
 |---|---|
 | Prompt trackers | Peec AI, Otterly, ZipTie, LLMrefs, Profound, Omnia, Ahrefs Brand Radar, Semrush. See the monitoring tools table in **ai-seo** |
-| [Magister](https://magistermarketing.com?ref=marketingskills) | Runs AI visibility checks and citation reports across assistants from its connected workspace |
+| This workspace's checks | `magister-ai-visibility` tracks a prompt set's mentions over time (put the target beside the user in the set); `magister_get_ai_visibility_citations` lists the sources those answers cite, to compare the target's with the user's |
 | Manual checks | The free fallback: ask three to five buyer questions in ChatGPT, Perplexity, Gemini, and Google AI Overviews; record the order brands are named and the pages cited |
 
-*Disclosure: Magister is built by Corey Haines, who maintains this repository.*
 
 ## Social Posts and Ad Libraries
 
