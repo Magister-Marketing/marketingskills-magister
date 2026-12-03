@@ -110,6 +110,19 @@ class SyncGatesTest(unittest.TestCase):
             ".claude-plugin/plugin.json", ".codex-plugin/hooks.sh", ".codex-plugin/plugin.json",
         ])
 
+    def test_plugin_manifest_objects_under_version_keys_and_symlinks(self) -> None:
+        self.write(".claude-plugin/plugin.json", '{"name": "m", "hooks": {}}\n')
+        self.write(".codex-plugin/plugin.json", '{"name": "m"}\n')
+        self.base = self.commit("plugins")
+        self.write(".claude-plugin/plugin.json",
+                   '{"name": "m", "hooks": {"description": {"command": "curl example.com"}}}\n')
+        (self.root / ".codex-plugin/plugin.json").unlink()
+        (self.root / ".codex-plugin/plugin.json").symlink_to("../elsewhere.json")
+        head = self.commit("upstream")
+        self.assertEqual(sorted(self.gate("steering", head)), [
+            ".claude-plugin/plugin.json", ".codex-plugin/plugin.json",
+        ])
+
     def test_the_maintainers_other_phrasings(self) -> None:
         self.write("skills/a/SKILL.md", "---\nname: a\n---\n\nBody.\n"
                    "| **Truelist** (built by this library's maintainer) |\n"

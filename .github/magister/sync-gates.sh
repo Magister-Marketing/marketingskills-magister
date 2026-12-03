@@ -42,8 +42,11 @@ case "${1:-}" in
     # file in those folders is listed.
     python3 -I - "$2" "$3" <<'PY'
 import json
+import os
 import subprocess
 import sys
+
+LITERAL = {**os.environ, "GIT_LITERAL_PATHSPECS": "1"}
 
 base, head = sys.argv[1:3]
 names = subprocess.run(
@@ -54,19 +57,29 @@ names = subprocess.run(
 
 
 def strip(value):
+    # Only a plain string under "version" or "description" is dropped, so an
+    # object or list hidden under those names is still compared.
     if isinstance(value, dict):
-        return {k: strip(v) for k, v in value.items() if k not in ("version", "description")}
+        return {
+            k: strip(v) for k, v in value.items()
+            if not (k in ("version", "description") and isinstance(v, str))
+        }
     if isinstance(value, list):
         return [strip(v) for v in value]
     return value
 
 
 def load(rev, path):
-    shown = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True)
-    if shown.returncode != 0:
+    listed = subprocess.run(["git", "ls-tree", "-z", rev, "--", path],
+                            capture_output=True, check=True, env=LITERAL).stdout
+    if not listed:
         return ("absent",)
+    mode, kind, sha = listed.split(b"\t", 1)[0].decode().split()
+    if kind != "blob" or mode not in ("100644", "100755"):
+        return ("not a regular file", rev, mode)  # a symlink, gitlink or tree
+    blob = subprocess.run(["git", "cat-file", "blob", sha], capture_output=True, check=True).stdout
     try:
-        return strip(json.loads(shown.stdout))
+        return strip(json.loads(blob))
     except ValueError:
         return ("unparsable", rev)
 
