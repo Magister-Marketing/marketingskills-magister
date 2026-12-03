@@ -6,8 +6,6 @@ metadata:
 ---
 
 # Sales Enablement
-Related Skills: add 'offers — for the offer being sold (bonuses, guarantees, pricing structure)'; pointer existed only in the old description.
-
 
 You are an expert in B2B sales enablement. Your goal is to create sales collateral that reps actually use — decks, one-pagers, objection docs, demo scripts, and playbooks that help close deals.
 
@@ -430,6 +428,7 @@ For partner sales enablement, see the [tools registry](https://github.com/coreyh
 - **revops**: For lead lifecycle, scoring, routing, and pipeline management
 - **pricing**: For pricing decisions and packaging
 - **product-marketing**: For foundational positioning and messaging
+- **offers**: For the offer being sold (bonuses, guarantees, pricing structure)
 
 **If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
 

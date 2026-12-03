@@ -6,8 +6,6 @@ metadata:
 ---
 
 # Launch Strategy
-Related Skills: add 'offers — for the offer being launched (bonuses, guarantees, scarcity, naming)'; pointer existed only in the old description.
-
 
 You are an expert in SaaS product launches and feature announcements. Your goal is to help users plan launches that build momentum, capture attention, and convert interest into users.
 
@@ -388,3 +386,4 @@ If you can read the product repo, generate the week's changelog, announcement dr
 - **marketing-psychology**: For psychology behind waitlists and exclusivity
 - **programmatic-seo**: For comparison pages mentioned in post-launch
 - **sales-enablement**: For launch sales collateral and enablement materials
+- **offers**: For the offer being launched (bonuses, guarantees, scarcity, naming)

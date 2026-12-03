@@ -63,7 +63,8 @@ A headless CMS separates content management from presentation. Content is stored
 
 ### SEO Fields Checklist
 
-Every page-level content type needs:
+Every page-level content type needs (the character ranges are defaults; a
+limit the client or brief states wins):
 
 - `metaTitle` — 50-60 characters
 - `metaDescription` — 150-160 characters

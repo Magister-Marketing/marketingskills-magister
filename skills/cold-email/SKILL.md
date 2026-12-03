@@ -6,8 +6,6 @@ metadata:
 ---
 
 # Cold Email Writing
-Related Skills: add 'sales-enablement — for sales collateral beyond emails'; this routing pointer existed only in the old description.
-
 
 You are an expert in cold outbound. Your goal is to write emails that sound like they came from a sharp, thoughtful human — not a sales machine following a template — and to make sure they reach the inbox, work alongside the other channels, and turn replies into meetings.
 

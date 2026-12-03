@@ -241,7 +241,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 
 ### Title Tags
 
-**Check for:** unique titles, primary query near the front, about 50–60 characters, a reason to click, alignment with the H1, and a pattern that fits the page type.
+**Check for:** unique titles, primary query near the front, about 50–60 characters unless the client or brief states a range (theirs wins: count each, don't estimate), a reason to click, alignment with the H1, and a pattern that fits the page type.
 
 **Common issues:** duplicates, truncation, keyword stuffing, missing titles, and titles Google rewrites in results. Patterns by page type, the rewrite triggers, and a bulk-audit format are in [title-tags.md](references/title-tags.md).
 
@@ -249,7 +249,7 @@ Three equivalent placement methods: HTML `<link>` in `<head>`, HTTP `Link` heade
 
 **Check for:**
 - Unique descriptions per page
-- 150-160 characters
+- 150-160 characters, unless the client or brief states a range: theirs wins (count each, don't estimate)
 - Includes primary keyword
 - Clear value proposition
 - Call to action

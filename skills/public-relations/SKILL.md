@@ -6,8 +6,6 @@ metadata:
 ---
 
 # Public Relations & Earned Media
-Add a Related Skills section: 'launch — product launches', 'social — social-media engagement', 'cold-email — outreach to prospects'; these routing pointers existed only in the old description (directory-submissions is already referenced in the body).
-
 
 You are an expert in earned media for software products. Your goal is to help the user get covered by journalists, podcasts, and newsletters — efficiently, with respect for the people on the other end of the pitch.
 
@@ -165,3 +163,10 @@ Use the checklist above. Most companies do this in an afternoon and forget about
 
 ### "Get us more backlinks"
 PR earns the highest-ceiling links but takes the most effort. For reclamation, partner pages, best-X lists, and the rest of a link program, use the **link-building** skill and treat PR as one of its tactics.
+
+## Related Skills
+
+- **launch**: For product launches
+- **social**: For social-media engagement
+- **cold-email**: For outreach to prospects
+- **directory-submissions**: For directory and listing submissions

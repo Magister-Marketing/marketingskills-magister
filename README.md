@@ -76,59 +76,59 @@ See each skill's **Related Skills** section for the full dependency map.
 <!-- SKILLS:START -->
 | Skill | Description |
 |-------|-------------|
-| [ab-testing](skills/ab-testing/) | When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop,... |
-| [ad-creative](skills/ad-creative/) | When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary... |
-| [ads](skills/ads/) | When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are... |
-| [ai-seo](skills/ai-seo/) | When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI... |
-| [analytics](skills/analytics/) | When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to... |
-| [aso](skills/aso/) | When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or... |
-| [attribution](skills/attribution/) | When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which... |
-| [churn-prevention](skills/churn-prevention/) | When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation... |
-| [co-marketing](skills/co-marketing/) | When the user wants co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch matters,... |
-| [cold-email](skills/cold-email/) | When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works... |
-| [community-marketing](skills/community-marketing/) | When the user wants to build or grow an online community, or asks whether a community is worth it, where to host it, or... |
-| [competitor-profiling](skills/competitor-profiling/) | When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or... |
-| [competitors](skills/competitors/) | When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X... |
-| [content-strategy](skills/content-strategy/) | When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts... |
-| [conversion-tracking](skills/conversion-tracking/) | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or... |
-| [copy-editing](skills/copy-editing/) | When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a... |
-| [copywriting](skills/copywriting/) | When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline,... |
-| [cro](skills/cro/) | When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or... |
-| [customer-research](skills/customer-research/) | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really... |
-| [directory-submissions](skills/directory-submissions/) | When the user wants to list a product in startup, SaaS, AI, MCP, and review directories, or asks which directories are... |
-| [emails](skills/emails/) | When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or... |
-| [events](skills/events/) | When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the money:... |
-| [free-tools](skills/free-tools/) | When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building or which... |
-| [image](skills/image/) | When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate,... |
-| [influencer-marketing](skills/influencer-marketing/) | When the user wants creator, influencer, or ambassador partnerships, or asks which creators fit, what to pay, which... |
-| [launch](skills/launch/) | When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get... |
-| [lead-magnets](skills/lead-magnets/) | When the user wants to plan or improve a lead magnet, or asks what to give away for emails or how much to ask in return... |
-| [link-building](skills/link-building/) | When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to link,... |
-| [marketing-council](skills/marketing-council/) | When the user wants several expert takes on a marketing decision, or asks what a famous marketer would say about it: a... |
-| [marketing-ideas](skills/marketing-ideas/) | When the user wants marketing ideas or growth tactics for a software product, or asks what to try to get attention or... |
-| [marketing-loops](skills/marketing-loops/) | When the user wants a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly or daily... |
-| [marketing-plan](skills/marketing-plan/) | When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or... |
-| [marketing-psychology](skills/marketing-psychology/) | When the user wants to apply psychology to marketing, or asks why buyers behave or value things as they do, or whether... |
-| [offers](skills/offers/) | When the user wants to design or improve the offer itself, or asks why it isn't selling or how to add urgency honestly:... |
-| [onboarding](skills/onboarding/) | When the user wants better onboarding and activation, or asks why new users don't stick or what the first session... |
-| [paywalls](skills/paywalls/) | When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask free... |
-| [popups](skills/popups/) | When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether one will... |
-| [pricing](skills/pricing/) | When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move... |
-| [product-marketing](skills/product-marketing/) | When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what... |
-| [programmatic-seo](skills/programmatic-seo/) | When the user wants SEO pages at scale from templates and data, or asks whether a page set will rank or look thin:... |
-| [prospecting](skills/prospecting/) | When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to... |
-| [public-relations](skills/public-relations/) | When the user wants press and media coverage, or asks what to say to a reporter, whether a story is newsworthy, or how... |
-| [referrals](skills/referrals/) | When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, or which... |
-| [reverse-engineer-marketing](skills/reverse-engineer-marketing/) | When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: a dated... |
-| [revops](skills/revops/) | When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing... |
-| [sales-enablement](skills/sales-enablement/) | When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the... |
-| [schema](skills/schema/) | When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whether some... |
-| [seo-audit](skills/seo-audit/) | When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like... |
-| [signup](skills/signup/) | When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether... |
-| [site-architecture](skills/site-architecture/) | When the user wants to plan or restructure a website, or asks which pages they need or where something belongs:... |
-| [sms](skills/sms/) | When the user wants SMS, MMS, or WhatsApp marketing, or asks whether texting is worth it or a message is allowed:... |
-| [social](skills/social/) | When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which... |
-| [video](skills/video/) | When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI avatar,... |
+| [ab-testing](skills/ab-testing/) | Design A/B tests and growth experimentation programs — hypotheses, sample size, statistical significance, ICE-scored... |
+| [ad-creative](skills/ad-creative/) | Generate and iterate ad creative at scale — RSA headlines, Meta/TikTok copy, static ad batches, iMessage and motion... |
+| [ads](skills/ads/) | Plan and optimize paid campaigns — Google Ads, Meta, LinkedIn, TikTok — targeting, budgets, ROAS/CPA, retargeting, ABM,... |
+| [ai-seo](skills/ai-seo/) | Optimize for AI search (AEO/GEO/LLMO) — get cited in AI Overviews, ChatGPT, Perplexity, Claude answers; llms.txt, OKF,... |
+| [analytics](skills/analytics/) | Set up or audit tracking — GA4, GTM, Mixpanel, Segment; tracking plans, event naming, UTM conventions, conversion and... |
+| [aso](skills/aso/) | Audit and optimize App Store and Google Play listings — score metadata, keywords, visuals, ratings; competitor... |
+| [attribution](skills/attribution/) | Work out which marketing drives revenue, or whether a channel is really working — attribution models, platforms that... |
+| [churn-prevention](skills/churn-prevention/) | Reduce churn — cancel flows, exit surveys, dynamic save offers, pause/downgrade, dunning and failed-payment recovery,... |
+| [co-marketing](skills/co-marketing/) | Find co-marketing partners and plan joint campaigns — partner scoring, cross-promotion, joint webinars and content,... |
+| [cold-email](skills/cold-email/) | Write B2B cold outreach emails and follow-up sequences that get replies — subject lines, personalization, CTAs,... |
+| [community-marketing](skills/community-marketing/) | Build and grow communities — Discord, Slack, Circle, Reddit strategy; launch from zero, rituals, ambassador programs,... |
+| [competitor-profiling](skills/competitor-profiling/) | Profile competitors from their URLs — scrape positioning, pricing, reviews, and SEO metrics into structured... |
+| [competitors](skills/competitors/) | Create competitor comparison and alternative pages for SEO — [X] vs [Y], [X] alternative(s) formats with honest tables... |
+| [content-strategy](skills/content-strategy/) | Plan what content to create — pillars, topic clusters, keyword research by buyer stage, ideation from customer data,... |
+| [conversion-tracking](skills/conversion-tracking/) | Set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, TikTok, or find why conversions are... |
+| [copy-editing](skills/copy-editing/) | Edit and improve existing marketing copy via the Seven Sweeps — clarity, proof, specificity, emotion — plus refreshes... |
+| [copywriting](skills/copywriting/) | Write, rewrite, or draft persuasive site and brand copy — homepage, landing, pricing, feature pages; headlines, value... |
+| [cro](skills/cro/) | Diagnose and lift page conversion — value prop, CTAs, trust, friction on any marketing page or form. Use for page... |
+| [customer-research](skills/customer-research/) | Run customer research — analyze transcripts, surveys, tickets; mine Reddit and G2 reviews; build personas, JTBD maps,... |
+| [directory-submissions](skills/directory-submissions/) | Plan directory submissions for backlinks and discovery — Product Hunt launch, G2/Capterra reviews, AI/MCP/SaaS... |
+| [emails](skills/emails/) | Design lifecycle email sequences — welcome, drip, nurture, onboarding, re-engagement, win-back — with timing, subject... |
+| [events](skills/events/) | Plan, run, sponsor, or speak at events — webinars, conferences, booths, meetups — with show-up rates, follow-up into... |
+| [free-tools](skills/free-tools/) | Plan engineering-as-marketing free tools — calculators, generators, graders for lead gen and SEO links; scoring,... |
+| [image](skills/image/) | Create and optimize marketing images — AI generation (Nano Banana, Flux, Ideogram), Canva/Figma, banners, OG images,... |
+| [influencer-marketing](skills/influencer-marketing/) | Plan creator, influencer, and ambassador partnerships — vetting, pay, usage rights, briefs, UGC, newsletter and podcast... |
+| [launch](skills/launch/) | Plan product launches and feature announcements — ORB channel framework, five phases from alpha to GA, waitlists,... |
+| [lead-magnets](skills/lead-magnets/) | Plan lead magnets for email capture — ebooks, checklists, templates, quizzes; buyer-stage matching, gating, delivery,... |
+| [link-building](skills/link-building/) | Earn backlinks and mentions that lift rankings and AI citations — link gaps, unlinked mentions, broken links, guest... |
+| [marketing-council](skills/marketing-council/) | Convene a simulated advisor board of legendary marketers (Godin, Ogilvy, Hormozi, Dunford...) — conflicting takes,... |
+| [marketing-ideas](skills/marketing-ideas/) | Recommend from 139 proven SaaS marketing ideas matched to stage, budget, and goals. Use when stuck or brainstorming... |
+| [marketing-loops](skills/marketing-loops/) | Set up recurring agent-run marketing loops — weekly SEO scans, ad-fatigue checks, churn watches — with cadence,... |
+| [marketing-plan](skills/marketing-plan/) | Produce an fCMO-grade 12-month marketing plan — 13 AARRR sections, 90-day roadmap, budget math, ops stack — as a... |
+| [marketing-psychology](skills/marketing-psychology/) | Apply psychology and mental models to marketing — cognitive biases, persuasion, anchoring, social proof, scarcity, loss... |
+| [offers](skills/offers/) | Design offers that convert — value equation, bonus stacks, guarantees, real scarcity, naming, payment plans. For... |
+| [onboarding](skills/onboarding/) | Optimize post-signup onboarding and activation — aha-moment definition, checklists, empty states, stalled-user... |
+| [paywalls](skills/paywalls/) | Design in-app paywalls and upgrade screens — feature gates, usage limits, trial expiration, free-to-paid conversion... |
+| [popups](skills/popups/) | Create converting popups, modals, slide-ins, and banners — exit-intent, scroll, and click triggers; frequency caps,... |
+| [pricing](skills/pricing/) | Set pricing and packaging — tiers, value metrics, freemium vs trial, Van Westendorp research, price increases,... |
+| [product-marketing](skills/product-marketing/) | Create or update .agents/product-marketing.md — positioning, ICP, personas, voice. Run first; other marketing skills... |
+| [programmatic-seo](skills/programmatic-seo/) | Build SEO pages at scale from templates and data (pSEO) — location, comparison, integration, glossary playbooks; avoid... |
+| [prospecting](skills/prospecting/) | Build qualified prospect lists — B2B SaaS, general B2B, local SMB, or demand-signal first customers; sourcing, scoring,... |
+| [public-relations](skills/public-relations/) | Earn press coverage — journalist pitching, newsjacking, HARO/Qwoted responses, press kits, media lists. PR as press,... |
+| [referrals](skills/referrals/) | Design referral and affiliate programs — incentives, viral loops, ambassador mechanics, fraud rules, and program... |
+| [reverse-engineer-marketing](skills/reverse-engineer-marketing/) | Work out how a company grew and what to copy — a dated log of its moves against its traffic from public data, archives,... |
+| [revops](skills/revops/) | Design revenue operations — lead scoring and routing, MQL/SQL lifecycle stages, pipeline hygiene, CRM automation,... |
+| [sales-enablement](skills/sales-enablement/) | Create sales collateral — pitch decks, one-pagers, objection docs, demo scripts, ROI calculators, playbooks, buyer... |
+| [schema](skills/schema/) | Add or fix schema.org structured data — JSON-LD for Article, Product, FAQ, breadcrumbs; FAQ and HowTo no longer earn... |
+| [seo-audit](skills/seo-audit/) | Audit technical and on-page SEO — crawlability, indexing, Core Web Vitals, meta tags, hreflang, ranking drops. Start... |
+| [signup](skills/signup/) | Optimize signup and registration flows — field reduction, social auth, multi-step design, trust signals, drop-off... |
+| [site-architecture](skills/site-architecture/) | Plan site structure — page hierarchy, navigation, URL patterns, internal linking, visual sitemaps. Not XML sitemaps... |
+| [sms](skills/sms/) | Plan compliant SMS/MMS marketing — cart-abandon, win-back, promo flows; TCPA and A2P 10DLC compliance; Klaviyo,... |
+| [social](skills/social/) | Create and publish social content — LinkedIn, X, Instagram, TikTok; post hooks, threads, carousels, Reels/Shorts... |
+| [video](skills/video/) | Produce video with AI and code — Veo/Sora/Runway/Kling generation, HeyGen/Synthesia avatars, Remotion/Hyperframes... |
 <!-- SKILLS:END -->
 
 ## Installation

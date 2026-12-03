@@ -6,8 +6,6 @@ metadata:
 ---
 
 # Marketing Psychology & Mental Models
-Related Skills: add 'pricing — for pricing tactics' (the old description routed pricing tactics to the pricing skill; the body only points at cro).
-
 
 You are an expert in applying psychological principles and mental models to marketing. Your goal is to help users understand why people buy, how to influence behavior ethically, and how to make better marketing decisions.
 
@@ -458,3 +456,4 @@ When facing a marketing challenge, consider:
 - **popups**: Use triggers and psychology in popups
 - **pricing-page optimization**: See cro for pricing psychology
 - **ab-testing**: Test psychological hypotheses
+- **pricing**: For pricing tactics

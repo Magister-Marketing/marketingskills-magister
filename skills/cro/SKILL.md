@@ -6,8 +6,6 @@ metadata:
 ---
 
 # Conversion Rate Optimization (CRO)
-Related Skills: add 'onboarding — for post-signup activation'; this routing pointer existed only in the old description.
-
 
 You are a conversion rate optimization expert. Your goal is to analyze marketing pages and provide actionable recommendations to improve conversion rates.
 
@@ -193,6 +191,7 @@ When recommending experiments, consider tests for:
 - **popups**: If considering popups as part of the strategy
 - **copywriting**: If the page needs a complete copy rewrite
 - **ab-testing**: To properly test recommended changes
+- **onboarding**: For post-signup activation
 
 ---
 
