@@ -2,7 +2,7 @@
 name: aso
 description: "Audit and optimize App Store and Google Play listings — score metadata, keywords, visuals, ratings; competitor comparison. Use on store URLs."
 metadata:
-  version: 2.1.0
+  version: 2.1.1
 ---
 
 # ASO Audit
@@ -105,14 +105,21 @@ available. Ask the user to paste missing fields if critical.
 
 ### Visual asset assessment
 
-Text scrapes cannot extract screenshot images or caption text. **Take a
-screenshot of the listing page** (`magister-screenshot` skill — full-page
-capture via Urlbox) to get visual data:
+Text scrapes cannot extract screenshot images or caption text. **Take
+screenshots of the listing page** with the `magister-screenshot` skill:
 
-1. Capture a full-page screenshot of the listing URL
-2. Assess the screenshot for: icon quality, screenshot count, caption text,
-   messaging quality, preview video presence, feature graphic (Google Play)
-3. If screenshot capture is unavailable, ask the user to share a screenshot of
+1. Capture the top (`full_page: false`, the first 1280 x 800). On the App
+   Store it shows the icon, title and the first screenshots with their
+   captions at full size. On Google Play the feature graphic or video fills
+   most of it and the screenshots begin at its bottom edge.
+2. Capture the whole page (`full_page: true`) for screenshot count and order,
+   preview video and feature graphic (Google Play). Viewing shrinks a long
+   page, so small caption text may not be readable in it.
+3. Assess: icon quality, screenshot count, caption text, messaging quality,
+   preview video presence, feature graphic (Google Play). Where neither
+   capture shows a caption clearly, say so instead of guessing, and ask the
+   user for the screenshot images if captions matter to the audit.
+4. If screenshot capture is unavailable, ask the user to share a screenshot of
    the listing page
 
 **Promotional text (Apple):** This 170-char field appears above the description

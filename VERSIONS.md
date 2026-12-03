@@ -8,7 +8,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | ad-creative | 2.13.5 | 2026-11-19 |
 | ai-seo | 2.12.8 | 2026-12-03 |
 | analytics | 2.3.3 | 2026-11-25 |
-| aso | 2.1.0 | 2026-11-23 |
+| aso | 2.1.1 | 2026-12-03 |
 | attribution | 1.1.10 | 2026-11-19 |
 | churn-prevention | 2.0.7 | 2026-11-19 |
 | co-marketing | 2.0.7 | 2026-11-19 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.30 (2026-12-03)
+
+- **aso** (2.1.0 → 2.1.1): listing screenshots come from `magister-screenshot` instead of Urlbox, which Magister no longer uses: the top of the page (on the App Store the first screenshots and their captions at full size; on Google Play mostly the feature graphic) and the whole page for count, order, video and feature graphic, which viewing shrinks too far to read small captions. Captions neither shows clearly are reported as unreadable, not guessed.
 
 ### 2.14.29 (2026-12-03)
 
