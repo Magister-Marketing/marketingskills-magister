@@ -30,7 +30,8 @@ for (const value of ['=1+1', '+1+1', '-1+1', '@SUM(1,2)', '\t=1+1', '\r=1+1', '\
 }
 test('ordinary commas and quotes remain valid CSV and numeric fields stay numeric', () => {
   const row = cells(exportUsers([{ login: 'user', name: 'Doe, "Jane"', company: 'Ordinary', followers: 12 }], 'csv').split('\n')[1])
-  assert.equal(row[1], 'Doe, "Jane"'); assert.equal(row[2], 'Ordinary'); assert.equal(row[9], '12')
+  // Magister fork: no email column, so followers is the ninth field
+  assert.equal(row[1], 'Doe, "Jane"'); assert.equal(row[2], 'Ordinary'); assert.equal(row[8], '12')
 })
 test('JSON preserves the original profile data', () => {
   const user = { login: 'user', name: '=1+1' }

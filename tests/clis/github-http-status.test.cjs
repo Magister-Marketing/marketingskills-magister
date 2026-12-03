@@ -33,7 +33,7 @@ test('successful ordinary JSON and CSV stay successful', () => {
     const r = run(args, `return new Response(JSON.stringify(url.includes('/users/') ? {login:'example',name:'Fixture'} : [{login:'example'}]));`)
     assert.equal(r.status, 0, r.stderr)
     if (args[0] === 'user') assert.equal(JSON.parse(r.stdout).login,'example')
-    else assert.match(r.stdout, /^login,name,company,email/)
+    else assert.match(r.stdout, /^login,name,company,blog,/)   // Magister fork: no email column
   }
 })
 test('dry runs make no request and remain successful', () => {
