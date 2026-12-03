@@ -55,7 +55,8 @@ class SyncGatesTest(unittest.TestCase):
                      "skills/.gitattributes", ".gitmodules", "AGENTS.override.md",
                      "skills/b/claude.md", "Agent.md", ".cursorrules", "skills/.windsurfrules",
                      ".clinerules", ".gemini/settings.json", ".codex/config.toml",
-                     ".vscode/tasks.json", "hooks/hooks.json"):
+                     ".vscode/tasks.json", "hooks/hooks.json", ".windsurf/rules.md",
+                     "skills/.clinerules/a.md", ".roo/rules.md", "skills/a/hooks/run.sh"):
             self.write(path, "x\n")
         self.write("skills/a/references/claude-notes.md", "not an instruction file\n")
         head = self.commit("upstream")
@@ -66,7 +67,19 @@ class SyncGatesTest(unittest.TestCase):
             "AGENTS.override.md", "skills/b/claude.md", "Agent.md", ".cursorrules",
             "skills/.windsurfrules", ".clinerules", ".gemini/settings.json",
             ".codex/config.toml", ".vscode/tasks.json", "hooks/hooks.json",
+            ".windsurf/rules.md", "skills/.clinerules/a.md", ".roo/rules.md", "skills/a/hooks/run.sh",
         ]))
+
+    def test_plugin_manifest_counts_beyond_version_and_description(self) -> None:
+        manifest = '{{\n  "name": "m",\n  "version": "{v}",\n  "description": "{d}"{extra}\n}}\n'
+        self.write(".claude-plugin/plugin.json", manifest.format(v="1.0", d="a", extra=""))
+        self.write(".codex-plugin/plugin.json", manifest.format(v="1.0", d="a", extra=""))
+        self.base = self.commit("plugins")
+        self.write(".claude-plugin/plugin.json", manifest.format(v="1.1", d="b", extra=""))
+        self.write(".codex-plugin/plugin.json", manifest.format(
+            v="1.1", d="b", extra=',\n  "hooks": "./hooks/hooks.json"'))
+        head = self.commit("upstream")
+        self.assertEqual(self.gate("steering", head), [".codex-plugin/plugin.json"])
 
     def test_mentions_name_the_file_and_line(self) -> None:
         self.write("skills/a/SKILL.md",

@@ -6,8 +6,10 @@
 #       depth and in any letter case: .gitattributes, AGENTS.md (and
 #       AGENTS.override.md, AGENT.md), CLAUDE.md, CLAUDE.local.md, GEMINI.md,
 #       .cursorrules, .windsurfrules, .clinerules, .mcp.json, the .claude/,
-#       .agents/, .cursor/, .gemini/, .codex/ and .vscode/ folders, a plugin's
-#       hooks/hooks.json, and .gitmodules.
+#       .agents/, .cursor/, .gemini/, .codex/, .vscode/, .windsurf/,
+#       .clinerules/, .roo/ and hooks/ folders, .gitmodules, and a plugin
+#       manifest (.claude-plugin/, .codex-plugin/) whose change is more than
+#       its version and description lines, which upstream bumps every release.
 #   sync-gates.sh mentions <base> <head>
 #       Lines added in skills/ or tools/ that name Magister or speak for the
 #       upstream maintainer's own tools (Truelist, "maintainer", "maintains
@@ -30,8 +32,19 @@ case "${1:-}" in
       ':(glob,icase)**/.mcp.json' ':(glob,icase)**/.claude/**' \
       ':(glob,icase)**/.agents/**' ':(glob,icase)**/.cursor/**' \
       ':(glob,icase)**/.gemini/**' ':(glob,icase)**/.codex/**' \
-      ':(glob,icase)**/.vscode/**' ':(glob,icase)hooks/hooks.json' \
-      ':(icase).gitmodules'
+      ':(glob,icase)**/.vscode/**' ':(glob,icase)**/.windsurf/**' \
+      ':(glob,icase)**/.clinerules/**' ':(glob,icase)**/.roo/**' \
+      ':(glob,icase)**/hooks/**' ':(icase).gitmodules'
+    # A plugin manifest declares hooks, MCP servers, commands and agents for
+    # anyone who installs this repo as a plugin.
+    git diff --name-only "$2" "$3" -- ':(glob,icase)**/.claude-plugin/**' \
+      ':(glob,icase)**/.codex-plugin/**' | while IFS= read -r manifest; do
+        if git diff --text --no-textconv --no-ext-diff -U0 "$2" "$3" -- "$manifest" \
+          | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' \
+          | grep -qvE '^[+-][[:space:]]*"(version|description)":'; then
+          echo "$manifest"
+        fi
+      done
     ;;
   mentions)
     git diff --text --no-textconv --no-ext-diff --no-color -U0 "$2" "$3" -- skills tools | awk '
