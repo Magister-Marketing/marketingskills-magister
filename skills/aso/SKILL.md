@@ -108,13 +108,17 @@ available. Ask the user to paste missing fields if critical.
 Text scrapes cannot extract screenshot images or caption text. **Take
 screenshots of the listing page** with the `magister-screenshot` skill:
 
-1. Capture the top (`full_page: false`, the first 1280 x 800): the icon, title
-   and first screenshots at full size. Read caption text here.
+1. Capture the top (`full_page: false`, the first 1280 x 800). On the App
+   Store it shows the icon, title and the first screenshots with their
+   captions at full size. On Google Play the feature graphic or video fills
+   most of it and the screenshots begin at its bottom edge.
 2. Capture the whole page (`full_page: true`) for screenshot count and order,
    preview video and feature graphic (Google Play). Viewing shrinks a long
-   page, so its captions are too small to read: take them from step 1.
+   page, so small caption text may not be readable in it.
 3. Assess: icon quality, screenshot count, caption text, messaging quality,
-   preview video presence, feature graphic (Google Play)
+   preview video presence, feature graphic (Google Play). Where neither
+   capture shows a caption clearly, say so instead of guessing, and ask the
+   user for the screenshot images if captions matter to the audit.
 4. If screenshot capture is unavailable, ask the user to share a screenshot of
    the listing page
 
