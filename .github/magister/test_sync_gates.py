@@ -52,7 +52,10 @@ class SyncGatesTest(unittest.TestCase):
         for path in ("AGENTS.md", "skills/a/CLAUDE.md", "skills/CLAUDE.local.md",
                      "skills/a/.claude/settings.json", "tools/.agents/x.md",
                      "skills/a/GEMINI.md", "skills/.cursor/rules.mdc", "skills/a/.mcp.json",
-                     "skills/.gitattributes", ".gitmodules"):
+                     "skills/.gitattributes", ".gitmodules", "AGENTS.override.md",
+                     "skills/b/claude.md", "Agent.md", ".cursorrules", "skills/.windsurfrules",
+                     ".clinerules", ".gemini/settings.json", ".codex/config.toml",
+                     ".vscode/tasks.json", "hooks/hooks.json"):
             self.write(path, "x\n")
         self.write("skills/a/references/claude-notes.md", "not an instruction file\n")
         head = self.commit("upstream")
@@ -60,6 +63,9 @@ class SyncGatesTest(unittest.TestCase):
             ".gitmodules", "AGENTS.md", "skills/.cursor/rules.mdc", "skills/.gitattributes",
             "skills/CLAUDE.local.md", "skills/a/.claude/settings.json", "skills/a/.mcp.json",
             "skills/a/CLAUDE.md", "skills/a/GEMINI.md", "tools/.agents/x.md",
+            "AGENTS.override.md", "skills/b/claude.md", "Agent.md", ".cursorrules",
+            "skills/.windsurfrules", ".clinerules", ".gemini/settings.json",
+            ".codex/config.toml", ".vscode/tasks.json", "hooks/hooks.json",
         ]))
 
     def test_mentions_name_the_file_and_line(self) -> None:
@@ -69,8 +75,17 @@ class SyncGatesTest(unittest.TestCase):
         head = self.commit("upstream")
         self.assertEqual(self.gate("mentions", head), [
             "skills/a/SKILL.md:6: | Magister (built by this repository's maintainer) |",
+            "tools/integrations/truelist.md:1: # Truelist",
             "tools/integrations/truelist.md:3: A house tool.",
         ])
+
+    def test_the_maintainers_other_phrasings(self) -> None:
+        self.write("skills/a/SKILL.md", "---\nname: a\n---\n\nBody.\n"
+                   "| **Truelist** (built by this library's maintainer) |\n"
+                   "Built by Corey Haines, who maintains this repository.\n"
+                   "Verify with Truelist first.\n")
+        head = self.commit("upstream")
+        self.assertEqual(len(self.gate("mentions", head)), 3)
 
     def test_a_line_starting_with_plus_plus_is_content(self) -> None:
         self.write("skills/a/SKILL.md", "---\nname: a\n---\n\nBody.\n++ Magister is ours\nMagister again\n")
