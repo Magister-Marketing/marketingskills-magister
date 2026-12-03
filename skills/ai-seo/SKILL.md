@@ -167,7 +167,7 @@ Verify the crawlers that decide whether you can be cited are allowed, in robots.
 - **Microsoft**: **Bingbot** feeds Bing and Copilot.
 - **Apple**: **Applebot** feeds Siri and Spotlight; **Applebot-Extended** is a training opt-out.
 
-Blocking a training-only crawler (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) keeps you out of training, not out of answers. Blocking a search crawler removes you from that engine's answers. Then check the CDN: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and its training block also stops Googlebot, Applebot and Bingbot.
+Blocking a training crawler (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) keeps you out of training, not out of search answers; the one exception is Google-Extended, which also limits grounding in Google's other AI products, such as the Gemini app. Blocking a search crawler removes you from that engine's answers. Then check the CDN: Cloudflare blocks training and agent crawlers by default on new domains' pages that show ads, and its training block also stops Googlebot, Applebot and Bingbot.
 
 See [references/platform-ranking-factors.md](references/platform-ranking-factors.md) for the full table, a robots.txt example and the vendors' pages.
 
@@ -433,7 +433,7 @@ Google's guide calls these out explicitly — they hurt across both traditional 
 2. **Chunk pages into AI-bait fragments**. Google's guide is direct: *"Don't break your content into tiny pieces for AI to better understand it."* Use normal paragraph + heading structure.
 3. **Generate at scale for ranking manipulation**. AI-generated content is fine *if* it meets Search Essentials and spam policies. Mass-producing thin variations does not.
 4. **Pursue inauthentic mentions**. Don't fabricate citations or bulk-spam Reddit/Wikipedia for AI visibility. Real participation only.
-5. **Block the search crawlers if you want citation**. Blocking OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot or Bingbot keeps you out of those engines' answers. The training-only crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) are a separate choice: blocking them opts out of training, not citation.
+5. **Block the search crawlers if you want citation**. Blocking OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot or Bingbot keeps you out of those engines' answers. The training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) are a separate choice: blocking them opts out of training, not citation in search answers, except that blocking Google-Extended also limits grounding in the Gemini app.
 6. **Hide your main content behind JS that doesn't render**. Both core Search and AI agents need to see your content; JS-only rendering loses both audiences.
 7. **Skip E-E-A-T fundamentals**. Author identity, first-hand experience, expertise signals, transparent sourcing — Google's guide leans heavily on these for AI features.
 

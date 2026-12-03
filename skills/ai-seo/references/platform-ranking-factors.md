@@ -138,7 +138,7 @@ User-agent: Applebot
 Allow: /
 ```
 
-**Training vs. search:** The two are separate. Blocking `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` or `CCBot` keeps your content out of model training but not out of answers: ChatGPT search uses OAI-SearchBot, and AI Overviews use Googlebot. (If you allow both GPTBot and OAI-SearchBot, OpenAI may use one crawl for both.) Blocking a search crawler is what removes you from that engine's answers.
+**Training vs. search:** The two are separate. Blocking `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` or `CCBot` keeps your content out of model training but not out of search answers: ChatGPT search uses OAI-SearchBot, and AI Overviews use Googlebot. The one exception is Google-Extended, which also limits grounding in Google's other AI products, such as the Gemini app. (If you allow both GPTBot and OAI-SearchBot, OpenAI may use one crawl for both.) Blocking a search crawler is what removes you from that engine's answers.
 
 **robots.txt is half the picture.** A CDN or firewall can turn a crawler away that robots.txt allows. Cloudflare blocks Training and Agent crawlers by default on new domains' pages that show ads (since Sept 15, 2026), and a Cloudflare training block also stops multi-purpose crawlers such as Googlebot, Applebot and Bingbot. OpenAI asks sites to allow OAI-SearchBot's published IP ranges, and Anthropic warns that IP blocks can stop its bots reading robots.txt at all. Check your CDN's bot settings and server logs, not just the file.
 
