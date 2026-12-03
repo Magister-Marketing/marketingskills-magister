@@ -198,7 +198,7 @@ For setup, see the [tools registry](https://github.com/coreyhaines31/marketingsk
 |-----|-------|--------|
 | Email sending and sequences | Instantly, lemlist, Outreach | [instantly.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/instantly.md), [lemlist.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/lemlist.md), [outreach.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/outreach.md) |
 | LinkedIn steps | HeyReach, lemlist (both carry LinkedIn terms-of-service risk) | [heyreach.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/heyreach.md) |
-| Verification before send | Truelist (built by this repository's maintainer; say so if you name it), Hunter | [truelist.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/truelist.md), [hunter.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hunter.md) |
+| Verification before send | Truelist (built into Magister: `magister-truelist`), Hunter | [truelist.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/truelist.md), [hunter.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hunter.md) |
 | CRM and reply logging | HubSpot, Attio, Close | [attio.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/attio.md), [close.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/close.md) |
 | Booking | Calendly, SavvyCal | [calendly.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/calendly.md), [savvycal.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/savvycal.md) |
 
@@ -214,5 +214,5 @@ Instantly's webhooks (reply received, lead interested, bounced, unsubscribed) ar
 - **social**: For LinkedIn and social posts
 - **product-marketing**: For establishing foundational positioning
 - **revops**: For lead scoring, routing, pipeline management, and the outbound stage model
-- **sales-enablement**: For cold call scripts, voicemails, and deal-stage objections
+- **sales-enablement**: For cold call scripts, voicemails, deal-stage objections, and sales collateral beyond emails
 - **marketing-loops**: For running outbound on a schedule (signal sweeps, reply triage, domain health, sequence reviews)

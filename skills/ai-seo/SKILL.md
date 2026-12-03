@@ -425,7 +425,7 @@ Not all content is equally citable — and the format mix is **volatile**. The l
 | **ZipTie** | Google AI Overviews, ChatGPT, Perplexity | Brand mentions and their sentiment are the question |
 | **LLMrefs** | ChatGPT, Perplexity, AI Overviews, Gemini | You want existing SEO keywords mapped to AI visibility |
 | **Profound, Ahrefs Brand Radar, Semrush** | Major assistants and Google AI surfaces | A larger program needs cited sources, answer text, and prompt demand (Profound's studies are cited in the references as vendor research) |
-| **Magister** (this workspace) | ChatGPT, Gemini, and Claude; Perplexity and Google AI Overviews on request | You want checks run here: prompt sets over time with `magister-ai-visibility`, cited domains you are missing with `magister-citations`, and the site's AEO readiness with `magister-aeo-audit` |
+| **Magister** (this workspace) | ChatGPT, Gemini, and Claude; Perplexity and Google AI Overviews on request | You want checks run here: prompt sets over time with `magister-ai-visibility`, the sources those answers cite with `magister_get_ai_visibility_citations`, and the site's AEO readiness with `magister-aeo-audit` |
 | **Omnia** ◆ (a partner of this library) | Google AI Mode, Google AI Overviews, ChatGPT, Perplexity, Gemini, Claude, Copilot | You want prompt discovery and competitor benchmarking next to monitoring, with an API and MCP server for the data |
 
 ### DIY Monitoring (No Tools)

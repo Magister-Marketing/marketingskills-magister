@@ -1042,3 +1042,165 @@ Total skills: 40 (unchanged).
 ### 2026-01-27
 - Initial version tracking added
 - Added tools registry with 29 integration guides
+
+## Magister fork changes
+
+The Magister fork's own releases, kept apart from upstream's changelog above so that each weekly sync takes upstream's entries without a conflict. The skills' `metadata.version` follows upstream's numbering since the 2.14.28 catch-up.
+
+### 2.8.24 (2026-12-02)
+
+- **The client's stated limits win**: seo-audit (2.0.1) and
+  content-strategy's headless CMS reference (2.0.2) mark their title and
+  meta description lengths as defaults; a range the client or the brief
+  states is the one to check against, counted, not estimated.
+  emails (2.0.4) says the same of its triggers, delays, sequence lengths
+  and character counts: a value the client's policy or brief states is
+  used, with any risk flagged beside it rather than a default swapped in.
+- **Working from an audience export**: emails (2.0.4) derives every
+  audience and segment count by applying the stated rules to every row,
+  checks the rows at each boundary (a date cutoff, a threshold) against the
+  rule's exact comparison, handles blanks and duplicates as the rule says,
+  reconciles the counts, and gives no total for a file it cannot process
+  whole.
+- **Related skills, cleaned up**: emails, cold-email, cro, launch,
+  sales-enablement, paywalls, programmatic-seo, pricing (2.0.2),
+  marketing-psychology (2.0.1) and public-relations (1.0.2) carried an editing note
+  ("Related Skills: add ...") at the top of the body since the 2026-08
+  description rewrite. Each pointer now sits in the skill's Related Skills
+  list (public-relations gains the section) and the note is gone.
+
+### 2.8.23 (2026-11-19)
+
+- **A built page's primary action works**: copywriting (2.1.7) keeps the
+  primary CTA a usable control when no destination was supplied: it
+  links to a section the page already has, that section carries the CTA
+  too (the link the owner swaps), a form keeps its submit button and
+  `method="post"`, and the owner is told in a comment or the hand-off
+  message. A phone number or email address the brief gives for the action
+  is linked with `tel:` / `mailto:`. The CTA is never shipped disabled,
+  dead, or beside copy saying the action is unavailable for want of a
+  URL (a limit the brief states stays), and no URL is made up.
+- **A correction keeps what is right**: emails (2.0.3) repairs a draft by
+  changing only the lines the facts contradict or cannot support, plus
+  what the request itself names; the draft's accurate specifics stay in
+  the corrected sequence.
+- **The positioning is the plan's spine**: marketing-plan (1.2.3) reuses
+  the positioning line's own words in each channel's message, phase theme
+  and test variant, and every roadmap phase, the last included, names what
+  ships and what it depends on.
+
+### 2.8.22 (2026-11-09)
+
+- **No outreach to people found on GitHub**: prospecting (1.1.2) no longer
+  treats stargazers, forkers, or watchers as email prospects. GitHub's
+  Acceptable Use Policies forbid using its data to send unsolicited email,
+  however the address was found. GitHub is now company-level intent
+  research: aggregate by `company`, reach the right buyer through other
+  sources, use opt-in and consent matching, and read forks for product
+  research. Updated the SKILL.md guardrails and tool tables,
+  data-sources, saas-prospecting, demand-signals, compliance,
+  `tools/integrations/github.md` (its use cases, compliance notes and
+  pipeline now aggregate by company), `github-prospects.js` (its help
+  text; `--with-email` is refused with an error, and no output carries
+  an email address),
+  and `tools/REGISTRY.md`.
+
+### 2.8.18 (2026-10-06)
+
+- **A credential is a claim**: copywriting (2.1.3) treats "licensed",
+  "certified", "trained", "expert", and "a licensed set of eyes" as claims
+  about the people behind the service that need a supplied credential; with
+  none, the copy describes what the service does and the credential goes
+  under declined items with its unlock. Benchmark evidence (Sonnet 5.5,
+  3 runs × 2 rounds): the Brightline landing section smuggled a licence in
+  twice ("a licensed set of eyes on your heat", "have a licensed professional
+  take a look") while the reply itself noted no credential was supplied.
+- **Only the sequence means only the emails**: emails (2.0.2) says a request
+  that fixes the output ("output only the corrected sequence") gets the
+  emails and nothing after them — no change log, no declined-items appendix.
+  The benchmark's email repair appended one in 2 of 6 attempts across two
+  rounds and failed its "sequence only" check each time.
+- **Visual direction and audience insight are claims**: ad-creative (2.9.2)
+  grounds a physical attribute, an included item, a reach or size, and an
+  audience preference or objection in the supplied facts, reviews, or
+  comments, or writes it as a hypothesis. Concepts invented a lamp arm, a
+  focused beam, "one box", "the clamp's reach", and "the most common
+  objection" in 3 of 9 attempts across three rounds.
+- **An SMS carries the ask**: sms (1.0.1) says the sender line, price, and
+  compliance text are not the CTA; in a multi-placement set the SMS carries
+  the same single ask. The gauntlet's SMS body carried no ask in 2 of 6.
+- **Conformance is a matrix**: analytics (2.3.1) checks each item against
+  every documented standard including allowed-value lists; a well-formed
+  value that is not on its list is a finding. An audit's clean list carried
+  a link whose source was outside the documented list in 3 of 9 attempts.
+- **A fixed allocation has no reserve row**: marketing-plan (1.2.1) says that
+  when the request fixes the channel count and the total, the experimental
+  layer is carved inside a channel's line, not added as a fourth "reserve"
+  row (the plan's three channels then summed to less than the total in
+  4 of 12 attempts across rounds).
+- **Every CTA field carries the approved CTA**: ad-creative (2.9.3); one of
+  four concepts varied it in 2 of 12.
+- **A declined claim does not return softened**: copywriting (2.1.4) — a
+  review count as "trusted by many", a reputation as "the neighbors already
+  know who to call" is the declined claim.
+- **Factorial cells are identical except the factor**: ab-testing (2.0.2);
+  cells also varied headline structure, props, and the scene in 3 of 9.
+- **The implication of a fact is not a fact**: copywriting (2.1.5) — "up to
+  eight hours on the lowest setting" does not supply "shorter at higher
+  settings"; a rationale is held to the copy's standard. Email and headline
+  copy stated such implications in 4 of 12 attempts across rounds.
+
+### 2.8.17 (2026-10-03)
+
+- **A fact's condition is not a hedge**: copywriting (2.1.2) keeps a
+  qualifying condition attached to its claim in the same line of copy — "up
+  to eight hours on the lowest setting" cannot become "up to eight hours" in
+  a headline with the condition in a footnote — and treats absolutes ("zero",
+  "anywhere") as claims that need a source. The "Confident over qualified"
+  rule now says it removes hedges only. Benchmark evidence (Sonnet 5.5,
+  3 runs): headline options dropped the fact's qualifier in 2 of 3 attempts,
+  once with this skill open; the old rule read as license to do so. The same
+  release adds "The Deliverable Takes the Form Requested": a request for only
+  an HTML document gets the document, not a fenced or annotated one (the
+  benchmark's landing page was fenced in 1 of 3 attempts and failed its
+  programmatic completeness check).
+- emails (2.0.1): a subject line is a claim read on its own, so a fact's
+  condition stays in it; the same release's benchmark run saw "Up to 8 hours
+  of rechargeable light" as a subject with the condition only in the body.
+- **Findings are observed, causes are hypotheses**: analytics (2.3.0) adds
+  the principle that a tracking-audit finding is the defect you can point at,
+  the symptom it would explain is a hypothesis stated as such with what would
+  confirm it, and a "clean" item meets every documented standard; the
+  description carries the operative line. Benchmark evidence: audit reports
+  asserted the cause of a GA4 dip as settled fact in 2 of 3 attempts.
+
+### 2.8.16 (2026-08-31)
+
+- **Matched observation windows**: analytics (2.2.0) adds the principle that
+  rate and efficiency metrics divide a numerator and denominator covering the
+  same closed window (never full-period spend by partial-period results), and
+  that cohort rates exclude immature cohorts as pending; its description
+  carries the operative line. marketing-plan (1.2.0) applies the same rule to
+  AARRR stage metrics — activation rates count only closed cohorts.
+
+### 2.8.15 (2026-08-31)
+
+- **Operative rules surfaced in catalog descriptions**: ad-creative (2.9.1) and
+  copywriting (2.1.1) now carry their core discipline in the frontmatter
+  description — falsifiable test hypotheses (metric, comparison, direction) and
+  supportable claims / declines naming their unlock evidence. Hosted-agent
+  prompts include only skill names and descriptions (bodies are read on
+  demand), so a rule that must shape behavior before the skill file is opened
+  has to live in the description line.
+- copywriting (2.1.1) also repairs an editing artifact from 2.8.13: a
+  leftover editor's note under the H1 is removed and the `offers` pointer it
+  described is added to the Related Skills list.
+
+### 2.8.14 (2026-08-31)
+
+- **Analysis and claims discipline**, from marketingbenchmark.ai failure evidence: analytics (2.1.0) adds "Compute, Don't Eyeball" (derive figures from row-level data with a script or spreadsheet, cross-check headline numbers, report per-segment figures) and "Recommend Against the Stated Goal"; ad-creative (2.9.0) requires test hypotheses that name a metric, comparison, and direction, and forbids shortened product names unless approved; copywriting (2.1.0) requires declined claims to name the evidence that would unlock them.
+
+### 2.8.13 (2026-07-30)
+
+- **Hosted Agent transport safety**: updated ad-creative (2.8.2), churn-prevention (2.0.1), competitor-profiling (2.0.1), directory-submissions (2.0.1), image (2.0.2), marketing-plan (1.1.1), prospecting (1.1.1), public-relations (1.0.1), social (2.2.1), and video (2.1.1) so their network-dependent workflows use reviewed Magister typed actions or return an explicit unavailable state; removed Hosted Agent reliance on local network CLIs, implicit package runners, loopback browser automation, package/model installers, direct provider requests, and remote media downloads.
+- **Release validation**: the official `skills-ref` validator now returns to the repository by absolute path after bootstrapping its temporary environment, so it validates the checked-out skills instead of `/tmp/skills/*`.

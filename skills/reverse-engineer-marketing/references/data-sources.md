@@ -86,7 +86,7 @@ Use the prompt tracker the user has connected. It gives share of voice and citat
 | Option | Notes |
 |---|---|
 | Prompt trackers | Peec AI, Otterly, ZipTie, LLMrefs, Profound, Omnia, Ahrefs Brand Radar, Semrush. See the monitoring tools table in **ai-seo** |
-| This workspace's checks | `magister-ai-visibility` tracks a prompt set's mentions over time (put the target beside the user in the set); `magister-citations` finds the domains AI answers cite where the user is not |
+| This workspace's checks | `magister-ai-visibility` tracks a prompt set's mentions over time (put the target beside the user in the set); `magister_get_ai_visibility_citations` lists the sources those answers cite, to compare the target's with the user's |
 | Manual checks | The free fallback: ask three to five buyer questions in ChatGPT, Perplexity, Gemini, and Google AI Overviews; record the order brands are named and the pages cited |
 
 

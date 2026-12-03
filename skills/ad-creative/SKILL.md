@@ -471,7 +471,7 @@ For pulling performance data and managing campaigns, see the [tools registry](ht
    mutation. For other ad providers, follow the generated tools registry and
    return `execution_unavailable` when it marks the provider unavailable.
 
-**On Magister, step 1 is already wired**: connected ad accounts are checked with `magister-ad-accounts` and read with `magister-analytics` (Google Ads through `magister-google-ads`, above). A platform that is not connected yet is connected through `magister-integrations`, not through the repo's CLIs, a reporting connector, or another MCP gateway.
+**On Magister, step 1 is already wired**: connected ad accounts are read with `magister-analytics` and checked for spend readiness with `magister-ad-accounts` (Google Ads through `magister-google-ads`, above). A platform that is not connected yet is connected through `magister-integrations`, not through the repo's CLIs, a reporting connector, or another MCP gateway.
 
 ---
 

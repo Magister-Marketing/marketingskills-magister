@@ -470,7 +470,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 
 For tracking setup, see the **conversion-tracking** skill; tool guides: [ga4.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/ga4.md), [segment.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/segment.md)
 
-On Magister, the brand's connected ad accounts, GA4, and Search Console already sit behind one connection: check an account with `magister-ad-accounts` and read its numbers with `magister-analytics` instead of adding a reporting connector or another MCP gateway.
+On Magister, the brand's connected ad accounts, GA4, and Search Console already sit behind one connection: read their numbers with `magister-analytics` instead of adding a reporting connector or another MCP gateway, check that a paid-ad account can spend with `magister-ad-accounts`, and connect a missing source through `magister-integrations`.
 
 ---
 

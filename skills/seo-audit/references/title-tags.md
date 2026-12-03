@@ -20,7 +20,7 @@ Match the format, use the expected words, and differentiate on the gap. A how-to
 - **Query first.** Put it in the first few words, where both the ranking and the reader's scan start.
 - **Then the reason to click**: a number, a specific outcome, a scope ("for Shopify stores"), freshness, or a format ("free template").
 - **Brand last**, and only where it earns the space. A well-known brand adds clicks; an unknown one mostly adds truncation risk.
-- **About 50–60 characters.** Google truncates by pixel width, not characters, so keep the important words in the first 50.
+- **About 50–60 characters**, unless the client or the brief states a range: theirs wins (count each title, don't estimate). Google truncates by pixel width, not characters, so keep the important words in the first 50.
 
 ## Pattern by page type
 
