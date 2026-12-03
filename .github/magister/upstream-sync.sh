@@ -265,9 +265,13 @@ MAGISTER="$(git diff -U0 "$BASE" HEAD -- skills tools | awk '
 [ -z "$MAGISTER" ] || DRAFT=1
 KEPT_DESC="$(tr '\n' ' ' <"$REPORT/kept-descriptions.txt")"
 KEPT_REMOVED="$(cat "$REPORT/kept-removed.txt")"
+MERGED_HOW="without conflicts"
+if [ -n "$KEPT_DESC" ] || [ -n "$KEPT_REMOVED" ]; then
+  MERGED_HOW="with only the conflicts the layer rule settles (listed below)"
+fi
 
 TITLE="Weekly upstream sync: marketingskills $UP_VERSION"
-BODY="Merges upstream \`$UPSTREAM\` main (\`${UP:0:7}\`, $UP_VERSION) into the fork: $BEHIND new upstream commits, merged without conflicts. Opened by the weekly \`magister-upstream-sync\` workflow.
+BODY="Merges upstream \`$UPSTREAM\` main (\`${UP:0:7}\`, $UP_VERSION) into the fork: $BEHIND new upstream commits, merged $MERGED_HOW. Opened by the weekly \`magister-upstream-sync\` workflow.
 
 Upstream changes: $COMPARE
 
