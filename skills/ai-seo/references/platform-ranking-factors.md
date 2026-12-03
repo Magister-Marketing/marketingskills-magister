@@ -42,7 +42,7 @@ Google AI Overviews pull from Google's own index and lean heavily on E-E-A-T sig
 
 ## ChatGPT
 
-ChatGPT's web search draws from a Bing-based index, and OpenAI runs its own search crawler (`OAI-SearchBot`). It combines this with its training knowledge to generate answers, then cites the web sources it relied on.
+ChatGPT search reads the web with OpenAI's own **OAI-SearchBot** and with third-party search providers. OpenAI doesn't say Bing, but its help page points to Microsoft's and Shopify's privacy policies for how those providers handle queries. Studies disagree on how closely its citations track Bing: Seer found 87% matched Bing's top results (Feb 2025, ~500 citations), while Ahrefs found about 8% overlap with both Google's and Bing's top 10 (Aug 2025, 15K prompts). Treat Bing indexing as helpful, not sufficient, and make sure OAI-SearchBot can fetch you. ChatGPT combines what it retrieves with its training knowledge, then cites the web sources it relied on.
 
 **What makes ChatGPT different:** Link authority correlates strongly with citation. SE Ranking's study of 129,000 domains (Nov 2025) found referring domains were the single strongest predictor: sites with up to 2,500 referring domains averaged 1.6–1.8 citations, sites with more than 350,000 averaged 8.4, and citations nearly doubled past about 32,000. It's a correlation, and big brands have both links and everything else.
 
@@ -63,7 +63,7 @@ ChatGPT's web search draws from a Bing-based index, and OpenAI runs its own sear
 
 ## Perplexity
 
-Perplexity always cites its sources with clickable links, making it the most transparent AI search platform. It combines its own index with Google's and runs results through multiple reranking passes — initial relevance retrieval, then traditional ranking factor scoring, then ML-based quality evaluation that can discard entire result sets if they don't meet quality thresholds.
+Perplexity always cites its sources with clickable links, making it the most transparent AI search platform. It searches its own index of "hundreds of billions of webpages" (Perplexity, Sept 2025), crawled by PerplexityBot, and runs results through multiple reranking passes — initial relevance retrieval, then traditional ranking factor scoring, then ML-based quality evaluation that can discard entire result sets if they don't meet quality thresholds.
 
 **What makes Perplexity different:** It's the most "research-oriented" AI search engine, and its citation behavior reflects that. Third-party analyses (2025, unconfirmed by Perplexity) report curated lists of authoritative domains (Amazon, GitHub, major academic sites) that get ranking boosts, and a time-decay factor that gives fresh content a real shot at citation.
 
@@ -134,32 +134,46 @@ Meta hasn't documented which search index Meta AI uses or how it picks sources. 
 
 ## Allowing AI Bots in robots.txt
 
-Do not copy one blanket allowlist. Choose controls by documented purpose, then check WAF and CDN rules as well as `robots.txt`.
+Each engine reads the web with its own crawlers, and only some of them decide whether you can be cited. Do not copy one blanket allowlist. Choose controls by documented purpose, then check WAF and CDN rules as well as `robots.txt`.
+
+| Engine | Search crawler (allow it to be cited) | Fetches for a user | Training and other AI uses |
+|---|---|---|---|
+| ChatGPT | `OAI-SearchBot` | `ChatGPT-User` (robots.txt "may not apply") | `GPTBot` |
+| Claude | `Claude-SearchBot` | `Claude-User` (obeys robots.txt) | `ClaudeBot` |
+| Perplexity | `PerplexityBot` | `Perplexity-User` ("generally ignores" robots.txt) | none |
+| Google AI Overviews, AI Mode, Gemini | `Googlebot` | `Google-Agent` ("generally ignore[s]" robots.txt) | `Google-Extended` (a control token: Gemini training, and grounding in Gemini Apps and Vertex AI; not AI Overviews or AI Mode) |
+| Copilot | `Bingbot` | none | none |
+| Meta AI | `meta-webindexer` | `meta-externalfetcher` (may bypass robots.txt) | `meta-externalagent` (training, and indexing for Meta's products) |
+| Siri, Spotlight | `Applebot` | none | `Applebot-Extended` (a control token; Applebot does the crawling) |
+| Common Crawl (many models' training data) | none | none | `CCBot` |
 
 ```text
-# Automatic search discovery
-User-agent: Bingbot
-User-agent: Googlebot
-User-agent: OAI-SearchBot
-User-agent: PerplexityBot
-User-agent: Claude-SearchBot
-User-agent: meta-webindexer
-Allow: /
+# Every crawler without a named group below follows this one, the
+# search crawlers included (Googlebot, Bingbot, OAI-SearchBot,
+# Claude-SearchBot, PerplexityBot, Applebot, meta-webindexer).
+# Don't give them a named group: it would replace these rules for them.
+User-agent: *
+Disallow: /cart/
 
-# Potential model training (publisher choice shown as disallow)
+# Training opt-outs, a publisher choice shown as disallow. Google-Extended
+# also limits Gemini grounding, and meta-externalagent also feeds Meta's
+# product indexing.
 User-agent: GPTBot
 User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Applebot-Extended
 User-agent: meta-externalagent
-Disallow: /
-
-# Gemini model training and grounding (publisher choice shown as disallow)
 User-agent: Google-Extended
 Disallow: /
 ```
 
-User-triggered fetchers such as `ChatGPT-User`, `Claude-User`, and `Perplexity-User` are separate from automatic discovery. Vendor behavior can differ: OpenAI says `robots.txt` rules may not apply to `ChatGPT-User`, and Perplexity says `Perplexity-User` generally ignores them because these fetches are user-requested; Meta says `meta-externalfetcher` may bypass them. Meta also runs `facebookexternalhit` for link previews when a URL is shared on its apps; leave it allowed or shared links lose their title and image. Use `OAI-SearchBot`, not `ChatGPT-User`, to manage ChatGPT Search inclusion. `Google-Extended` is a standalone product token rather than a separate HTTP crawler; Google says it controls certain Gemini training and grounding uses and does not affect Google Search inclusion or ranking.
+User-triggered fetchers such as `ChatGPT-User`, `Claude-User`, `Perplexity-User`, and `Google-Agent` are separate from automatic discovery. Vendor behavior can differ: OpenAI says `robots.txt` rules may not apply to `ChatGPT-User`, and Perplexity says `Perplexity-User` generally ignores them because these fetches are user-requested, and Google says the same of its user-triggered fetchers; Meta says `meta-externalfetcher` may bypass them. Meta also runs `facebookexternalhit` for link previews when a URL is shared on its apps; leave it allowed or shared links lose their title and image. Use `OAI-SearchBot`, not `ChatGPT-User`, to manage ChatGPT Search inclusion. `Google-Extended` is a standalone product token rather than a separate HTTP crawler; Google says it controls certain Gemini training and grounding uses and does not affect Google Search inclusion or ranking. `Applebot-Extended` works the same way for Apple: Applebot crawls, and the token says whether Apple may train on what it crawled.
 
-Verify the current names and consequences in the vendors' maintained documentation: [OpenAI](https://developers.openai.com/api/docs/bots), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Anthropic](https://privacy.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), and [Google](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers).
+**Training vs. search:** The two are separate. Blocking `GPTBot`, `ClaudeBot`, `Applebot-Extended` or `CCBot` keeps your content out of model training but not out of search answers: ChatGPT search uses OAI-SearchBot, and AI Overviews use Googlebot. Two tokens reach further: Google-Extended also limits grounding in Gemini Apps and Vertex AI, and Meta says `meta-externalagent` also indexes content for its products. (If you allow both GPTBot and OAI-SearchBot, OpenAI may use one crawl for both.) Blocking a search crawler is what removes you from that engine's answers.
+
+**robots.txt is half the picture.** A CDN or firewall can turn a crawler away that robots.txt allows. Cloudflare blocks Training and Agent crawlers by default on new domains' pages that show ads (since Sept 15, 2026), and a Cloudflare training block, whether set with the new options or the older "Block AI bots" setting, also stops multi-purpose crawlers such as Googlebot, Applebot and Bingbot. OpenAI asks sites to allow OAI-SearchBot's published IP ranges, and Anthropic warns that IP blocks can stop its bots reading robots.txt at all. Check your CDN's bot settings and server logs, not just the file.
+
+Verify the current names and consequences in the vendors' maintained documentation: [OpenAI](https://developers.openai.com/api/docs/bots), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), [Anthropic](https://privacy.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Meta](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers), [Google's crawlers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers), [Google's user-triggered fetchers](https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers), [Google's AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls), and [Apple](https://support.apple.com/en-us/119829).
 
 For implementation, inspect `/robots.txt` manually first. Optional helpers include each vendor's own crawler documentation and robots.txt testing tools.
 
