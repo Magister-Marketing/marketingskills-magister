@@ -45,7 +45,7 @@ Run it in three passes: before the switch, at the switch, and in the first two w
 - [ ] Confirm HTTPS works on every hostname (`www` and apex) and one redirects to the other
 - [ ] Load the top 10 pages by traffic and check content, title, canonical, and a 200 status
 - [ ] Submit one real form and confirm it arrives everywhere it should
-- [ ] Submit the sitemap in Search Console and Bing Webmaster Tools
+- [ ] robots.txt lists the sitemap (`Sitemap: https://www.example.com/sitemap.xml`) and it loads; Google and Bing read it from there. Submitting it in Search Console and Bing Webmaster Tools is a person's step: Magister's Search Console access is read-only
 - [ ] Re-check that production isn't `noindex`
 
 ## The first two weeks

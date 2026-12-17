@@ -76,7 +76,7 @@ Once the foundations are sound, the fastest wins are usually pages already ranki
 
 **XML Sitemap**
 - Exists and accessible
-- Submitted to Search Console
+- Listed in robots.txt (Search Console's Sitemaps report shows only sitemaps someone submitted there)
 - Contains only canonical, indexable URLs
 - Updated regularly
 - Proper formatting

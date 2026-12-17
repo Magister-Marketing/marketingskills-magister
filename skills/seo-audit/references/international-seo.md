@@ -120,7 +120,7 @@ Split sitemaps by content type, not by locale. Splitting by locale creates maint
 
 ### Submission
 
-Submit the sitemap index in Search Console AND reference it in robots.txt. Individual child sitemaps can be submitted separately for per-sitemap reporting.
+Reference the sitemap index in robots.txt: Google reads it on its next crawl. Submitting it in Search Console, and each child sitemap separately for per-sitemap reporting, is a person's step: Magister's Search Console access is read-only.
 
 - [Google: Build and Submit a Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 

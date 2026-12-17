@@ -57,7 +57,7 @@ A new page should launch with everything it needs to be found, so it doesn't spe
 - [ ] Indexable: no stray `noindex`, not blocked in robots.txt
 - [ ] Linked to the right conversion path (see `cro`)
 
-After it ships, request indexing once in Search Console. Requesting again doesn't speed anything up. If the page isn't indexed after a few weeks, check the causes in the Indexation section of the audit instead of resubmitting.
+After it ships, make sure the page is in the sitemap robots.txt lists, and linked from a page Google already crawls: Google finds it from there. Magister's Search Console access is read-only, so the agent cannot request indexing; a person can, once, with URL Inspection, and requesting again doesn't speed anything up. If the page isn't indexed after a few weeks, check the causes in the Indexation section of the audit instead of requesting it again.
 
 ## Run it on a schedule
 
