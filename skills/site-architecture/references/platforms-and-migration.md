@@ -76,7 +76,7 @@ A platform migration is an SEO event. Most traffic losses after a migration come
 
 **At launch:**
 - Deploy redirects at the same moment as the switch.
-- Submit the new sitemap and keep the old one available briefly so search engines see the redirects.
+- List the new sitemap in robots.txt (a person can also submit it in Search Console; Magister's access there is read-only) and keep the old one available briefly so search engines see the redirects.
 - Spot-check the top pages: content, title, meta, canonical, schema, and that they return 200.
 - Confirm analytics, conversion tracking, and forms work (see the `launch` skill's site launch QA).
 

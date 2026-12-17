@@ -28,7 +28,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | free-tools | 2.0.6 | 2026-11-09 |
 | image | 2.0.8 | 2026-11-19 |
 | influencer-marketing | 1.4.4 | 2026-11-19 |
-| launch | 2.2.4 | 2026-11-19 |
+| launch | 2.2.5 | 2026-12-16 |
 | lead-magnets | 2.1.5 | 2026-11-11 |
 | link-building | 1.1.0 | 2026-11-18 |
 | marketing-council | 1.0.3 | 2026-11-09 |
@@ -51,14 +51,18 @@ Current versions of all skills. Agents can compare against local versions to che
 | revops | 2.2.4 | 2026-11-09 |
 | sales-enablement | 2.4.4 | 2026-11-17 |
 | schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.10 | 2026-11-23 |
+| seo-audit | 2.2.11 | 2026-12-16 |
 | signup | 2.0.3 | 2026-11-09 |
-| site-architecture | 2.1.3 | 2026-11-09 |
+| site-architecture | 2.1.4 | 2026-12-16 |
 | sms | 1.1.4 | 2026-11-19 |
 | social | 2.6.1 | 2026-11-23 |
 | video | 2.4.7 | 2026-11-19 |
 
 ## Recent Changes
+
+### 2.14.31 (2026-12-16)
+
+- **seo-audit** (2.2.10 → 2.2.11), **launch** (2.2.4 → 2.2.5), **site-architecture** (2.1.3 → 2.1.4): Magister's Search Console access is read-only, so the agent never submits a sitemap or requests indexing: the sitemap goes in robots.txt, which Google reads on its next crawl, and submitting in Search Console is a person's step. The audit checks that robots.txt lists the sitemap, not that it was submitted.
 
 ### 2.14.30 (2026-12-03)
 

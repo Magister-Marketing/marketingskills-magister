@@ -2,7 +2,7 @@
 name: site-architecture
 description: "Plan site structure — page hierarchy, navigation, URL patterns, internal linking, visual sitemaps. Not XML sitemaps (see seo-audit)."
 metadata:
-  version: 2.1.3
+  version: 2.1.4
 ---
 
 # Site Architecture
