@@ -2,7 +2,7 @@
 name: launch
 description: "Plan product launches and feature announcements — ORB channel framework, five phases from alpha to GA, waitlists, Product Hunt strategy."
 metadata:
-  version: 2.2.4
+  version: 2.2.5
 ---
 
 # Launch Strategy

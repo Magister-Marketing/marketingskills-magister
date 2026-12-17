@@ -2,7 +2,7 @@
 name: seo-audit
 description: "Audit technical and on-page SEO — crawlability, indexing, Core Web Vitals, meta tags, hreflang, ranking drops. Start here for any SEO issue."
 metadata:
-  version: 2.2.10
+  version: 2.2.11
 ---
 
 # SEO Audit
