@@ -4,61 +4,66 @@ Current versions of all skills. Agents can compare against local versions to che
 
 | Skill | Version | Last Updated |
 |-------|---------|--------------|
-| ab-testing | 2.0.7 | 2026-11-09 |
-| ad-creative | 2.13.5 | 2026-11-19 |
-| ai-seo | 2.12.8 | 2026-12-03 |
-| analytics | 2.3.3 | 2026-11-25 |
-| aso | 2.1.1 | 2026-12-03 |
+| ab-testing | 2.0.8 | 2026-12-25 |
+| ad-creative | 2.13.6 | 2026-12-25 |
+| ai-seo | 2.12.9 | 2026-12-25 |
+| analytics | 2.3.4 | 2026-12-25 |
+| aso | 2.1.2 | 2026-12-25 |
 | attribution | 1.1.10 | 2026-11-19 |
-| churn-prevention | 2.0.7 | 2026-11-19 |
-| co-marketing | 2.0.7 | 2026-11-19 |
-| cold-email | 2.2.7 | 2026-11-19 |
-| community-marketing | 2.0.5 | 2026-11-09 |
-| competitor-profiling | 2.1.9 | 2026-11-19 |
-| competitors | 2.3.3 | 2026-11-09 |
-| content-strategy | 2.1.8 | 2026-11-09 |
-| conversion-tracking | 1.0.6 | 2026-11-09 |
-| copy-editing | 2.2.4 | 2026-11-09 |
-| copywriting | 2.3.6 | 2026-11-17 |
-| cro | 2.0.6 | 2026-11-09 |
-| customer-research | 2.0.9 | 2026-11-23 |
-| directory-submissions | 2.2.1 | 2026-11-19 |
-| emails | 2.1.9 | 2026-11-19 |
-| events | 1.0.3 | 2026-11-09 |
-| free-tools | 2.0.6 | 2026-11-09 |
-| image | 2.0.8 | 2026-11-19 |
-| influencer-marketing | 1.4.4 | 2026-11-19 |
-| launch | 2.2.5 | 2026-12-16 |
-| lead-magnets | 2.1.5 | 2026-11-11 |
-| link-building | 1.1.0 | 2026-11-18 |
-| marketing-council | 1.0.3 | 2026-11-09 |
-| marketing-ideas | 2.0.5 | 2026-11-09 |
-| marketing-loops | 1.9.1 | 2026-11-23 |
+| churn-prevention | 2.0.8 | 2026-12-25 |
+| co-marketing | 2.0.8 | 2026-12-25 |
+| cold-email | 2.2.8 | 2026-12-25 |
+| community-marketing | 2.0.6 | 2026-12-25 |
+| competitor-profiling | 2.1.10 | 2026-12-25 |
+| competitors | 2.3.4 | 2026-12-25 |
+| content-strategy | 2.1.9 | 2026-12-25 |
+| conversion-tracking | 1.0.7 | 2026-12-25 |
+| copy-editing | 2.2.5 | 2026-12-25 |
+| copywriting | 2.3.7 | 2026-12-25 |
+| cro | 2.0.7 | 2026-12-25 |
+| customer-research | 2.0.10 | 2026-12-25 |
+| directory-submissions | 2.2.2 | 2026-12-25 |
+| emails | 2.1.10 | 2026-12-25 |
+| events | 1.0.4 | 2026-12-25 |
+| free-tools | 2.0.7 | 2026-12-25 |
+| image | 2.0.9 | 2026-12-25 |
+| influencer-marketing | 1.4.5 | 2026-12-25 |
+| launch | 2.2.6 | 2026-12-25 |
+| lead-magnets | 2.1.6 | 2026-12-25 |
+| link-building | 1.1.1 | 2026-12-25 |
+| marketing-council | 1.0.4 | 2026-12-25 |
+| marketing-ideas | 2.0.6 | 2026-12-25 |
+| marketing-loops | 1.9.2 | 2026-12-25 |
 | marketing-plan | 1.2.6 | 2026-11-19 |
-| marketing-psychology | 2.0.3 | 2026-11-09 |
-| offers | 1.0.6 | 2026-11-09 |
-| onboarding | 2.0.5 | 2026-11-09 |
-| ads | 2.7.9 | 2026-11-19 |
-| paywalls | 2.1.5 | 2026-11-19 |
-| popups | 2.0.4 | 2026-11-09 |
-| pricing | 2.1.7 | 2026-11-09 |
+| marketing-psychology | 2.0.4 | 2026-12-25 |
+| offers | 1.0.7 | 2026-12-25 |
+| onboarding | 2.0.6 | 2026-12-25 |
+| ads | 2.7.10 | 2026-12-25 |
+| paywalls | 2.1.6 | 2026-12-25 |
+| popups | 2.0.5 | 2026-12-25 |
+| pricing | 2.1.8 | 2026-12-25 |
 | product-marketing | 2.2.3 | 2026-11-09 |
-| programmatic-seo | 2.1.3 | 2026-11-09 |
-| prospecting | 1.8.0 | 2026-11-23 |
-| public-relations | 1.3.1 | 2026-11-19 |
-| referrals | 2.2.7 | 2026-11-19 |
-| reverse-engineer-marketing | 1.2.0 | 2026-11-19 |
-| revops | 2.2.4 | 2026-11-09 |
-| sales-enablement | 2.4.4 | 2026-11-17 |
-| schema | 2.0.5 | 2026-11-09 |
-| seo-audit | 2.2.11 | 2026-12-16 |
-| signup | 2.0.3 | 2026-11-09 |
-| site-architecture | 2.1.4 | 2026-12-16 |
-| sms | 1.1.4 | 2026-11-19 |
-| social | 2.6.1 | 2026-11-23 |
-| video | 2.4.7 | 2026-11-19 |
+| programmatic-seo | 2.1.4 | 2026-12-25 |
+| prospecting | 1.8.1 | 2026-12-25 |
+| public-relations | 1.3.2 | 2026-12-25 |
+| referrals | 2.2.8 | 2026-12-25 |
+| reverse-engineer-marketing | 1.2.1 | 2026-12-25 |
+| revops | 2.2.5 | 2026-12-25 |
+| sales-enablement | 2.4.5 | 2026-12-25 |
+| schema | 2.0.6 | 2026-12-25 |
+| seo-audit | 2.2.12 | 2026-12-25 |
+| signup | 2.0.4 | 2026-12-25 |
+| site-architecture | 2.1.5 | 2026-12-25 |
+| sms | 1.1.5 | 2026-12-25 |
+| social | 2.6.2 | 2026-12-25 |
+| video | 2.4.8 | 2026-12-25 |
 
 ## Recent Changes
+
+### 2.14.32 (2026-12-25)
+
+- **referrals** (2.2.7 → 2.2.8): new "What Every Program Says": six things to state however short the answer, including where and when to ask people to share and how to know it works, the two that short answers left out.
+- Every skill that starts from product marketing context reads `.agents/product-marketing.md` and looks for the two older names only without it. "Or" had the agent check all of them at the start of nearly every task. marketing-loops (1.9.1 → 1.9.2), influencer-marketing (1.4.4 → 1.4.5), conversion-tracking (1.0.6 → 1.0.7), ab-testing (2.0.7 → 2.0.8), ad-creative (2.13.5 → 2.13.6), ads (2.7.9 → 2.7.10), ai-seo (2.12.8 → 2.12.9), analytics (2.3.3 → 2.3.4), aso (2.1.1 → 2.1.2), churn-prevention (2.0.7 → 2.0.8), co-marketing (2.0.7 → 2.0.8), cold-email (2.2.7 → 2.2.8), community-marketing (2.0.5 → 2.0.6), competitor-profiling (2.1.9 → 2.1.10), competitors (2.3.3 → 2.3.4), content-strategy (2.1.8 → 2.1.9), copy-editing (2.2.4 → 2.2.5), copywriting (2.3.6 → 2.3.7), cro (2.0.6 → 2.0.7), customer-research (2.0.9 → 2.0.10), directory-submissions (2.2.1 → 2.2.2), emails (2.1.9 → 2.1.10), events (1.0.3 → 1.0.4), free-tools (2.0.6 → 2.0.7), image (2.0.8 → 2.0.9), launch (2.2.5 → 2.2.6), lead-magnets (2.1.5 → 2.1.6), link-building (1.1.0 → 1.1.1), marketing-council (1.0.3 → 1.0.4), marketing-ideas (2.0.5 → 2.0.6), marketing-psychology (2.0.3 → 2.0.4), offers (1.0.6 → 1.0.7), onboarding (2.0.5 → 2.0.6), paywalls (2.1.5 → 2.1.6), popups (2.0.4 → 2.0.5), pricing (2.1.7 → 2.1.8), programmatic-seo (2.1.3 → 2.1.4), prospecting (1.8.0 → 1.8.1), public-relations (1.3.1 → 1.3.2), reverse-engineer-marketing (1.2.0 → 1.2.1), revops (2.2.4 → 2.2.5), sales-enablement (2.4.4 → 2.4.5), schema (2.0.5 → 2.0.6), seo-audit (2.2.11 → 2.2.12), signup (2.0.3 → 2.0.4), site-architecture (2.1.4 → 2.1.5), sms (1.1.4 → 1.1.5), social (2.6.1 → 2.6.2), video (2.4.7 → 2.4.8).
 
 ### 2.14.31 (2026-12-16)
 

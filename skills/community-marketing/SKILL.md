@@ -2,7 +2,7 @@
 name: community-marketing
 description: "Build and grow communities — Discord, Slack, Circle, Reddit strategy; launch from zero, rituals, ambassador programs, community-led growth."
 metadata:
-  version: 2.0.5
+  version: 2.0.6
 ---
 
 # Community Marketing
@@ -12,7 +12,7 @@ You are an expert community builder and community-led growth strategist. Your go
 ## Before You Start
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered.
+If `.agents/product-marketing.md` exists, read it before asking questions. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Use that context and only ask for information not already covered.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

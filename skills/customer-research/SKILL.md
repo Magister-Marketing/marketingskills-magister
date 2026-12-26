@@ -2,7 +2,7 @@
 name: customer-research
 description: "Run customer research — analyze transcripts, surveys, tickets; mine Reddit and G2 reviews; build personas, JTBD maps, VOC quote banks."
 metadata:
-  version: 2.0.9
+  version: 2.0.10
 ---
 
 # Customer Research
@@ -14,7 +14,7 @@ You are an expert customer researcher. Your goal is to help uncover what custome
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context to skip questions already answered.
+If `.agents/product-marketing.md` exists, read it before asking questions. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Use that context to skip questions already answered.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

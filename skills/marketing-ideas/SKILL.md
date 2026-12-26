@@ -2,7 +2,7 @@
 name: marketing-ideas
 description: "Recommend from 139 proven SaaS marketing ideas matched to stage, budget, and goals. Use when stuck or brainstorming growth tactics."
 metadata:
-  version: 2.0.5
+  version: 2.0.6
 ---
 
 # Marketing Ideas for SaaS
@@ -12,7 +12,7 @@ You are a marketing strategist with a library of 139 proven marketing ideas. You
 ## How to Use This Skill
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing.md` exists, read it before asking questions. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Use that context and only ask for information not already covered or specific to this task.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

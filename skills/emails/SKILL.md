@@ -2,7 +2,7 @@
 name: emails
 description: "Design lifecycle email sequences — welcome, drip, nurture, onboarding, re-engagement, win-back — with timing, subject lines, and copy."
 metadata:
-  version: 2.1.9
+  version: 2.1.10
 ---
 
 # Email Sequence Design
@@ -22,7 +22,7 @@ Load the matching reference before drafting or auditing the relevant part of a s
 ## Initial Assessment
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing.md` exists, read it before asking questions. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Use that context and only ask for information not already covered or specific to this task.
 
 Check its **Learnings** section before drafting: angles, offers, and formats already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
 

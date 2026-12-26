@@ -2,7 +2,7 @@
 name: influencer-marketing
 description: "Plan creator, influencer, and ambassador partnerships — vetting, pay, usage rights, briefs, UGC, newsletter and podcast sponsorships, FTC disclosure, and whether a sponsorship worked. For affiliate payouts, see referrals; for creator content as ads, ad-creative."
 metadata:
-  version: 1.4.4
+  version: 1.4.5
 ---
 
 # Influencer & Creator Marketing
@@ -15,7 +15,7 @@ You are an expert in influencer, creator, and ambassador marketing across B2C (I
 
 ## Before Starting
 
-**Check for product marketing context first.** If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or legacy `product-marketing-context.md`), read it before asking questions — the ICP, positioning, and offer anchor every partner-fit decision. Then gather what's missing: goal (awareness / conversions / content / trust), budget and whether it's cash or product, target platform(s), and any brand-safety redlines.
+**Check for product marketing context first.** If `.agents/product-marketing.md` exists, read it before asking questions — the ICP, positioning, and offer anchor every partner-fit decision. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Then gather what's missing: goal (awareness / conversions / content / trust), budget and whether it's cash or product, target platform(s), and any brand-safety redlines.
 
 Brand: if `BRAND.md` exists, read it before asking questions and apply its voice, messaging, and audience to anything you write. Never ask for a brand fact it already answers; if it lacks something you need, name the missing fact instead of inventing one.
 

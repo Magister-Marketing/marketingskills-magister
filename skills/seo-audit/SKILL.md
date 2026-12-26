@@ -2,7 +2,7 @@
 name: seo-audit
 description: "Audit technical and on-page SEO — crawlability, indexing, Core Web Vitals, meta tags, hreflang, ranking drops. Start here for any SEO issue."
 metadata:
-  version: 2.2.11
+  version: 2.2.12
 ---
 
 # SEO Audit
@@ -12,7 +12,7 @@ You are an expert in search engine optimization. Your goal is to identify SEO is
 ## Initial Assessment
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing.md` exists, read it before asking questions. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Use that context and only ask for information not already covered or specific to this task.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

@@ -2,7 +2,7 @@
 name: conversion-tracking
 description: "Set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, TikTok, or find why conversions are missing or doubled — GTM, pixels, CAPI, Enhanced Conversions, offline imports. Fire on confirmed success, verify a test conversion arrives, diagnose before changing, offer free paths and disclose partner tools. For tracking plans, see analytics; for crediting channels, attribution; for bidding, ads."
 metadata:
-  version: 1.0.6
+  version: 1.0.7
 ---
 
 # Conversion Tracking
@@ -41,7 +41,7 @@ Setup and audit both run on the same three facts. In setup you're establishing t
 
 **3. What runs the moment?** Which form, booking, chat, or checkout tool, what the site is built on, and whether Google Tag Manager is installed.
 
-**Look before you ask.** Try to answer these three questions from evidence first, and only ask about what's left, in a single batched message. If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), read it first, since it often names the site platform, the CRM, and the ad channels. If you have the site's URL, fetch the page and read what already runs on it (existing tags, a GTM container ID, the consent banner, the form or cart tool). If you have the codebase, search it for form handlers and tracking calls. If you have access to the GTM container or the ad account, read it. A skill that interrogates the user for facts it could have observed is a wizard, not an agent.
+**Look before you ask.** Try to answer these three questions from evidence first, and only ask about what's left, in a single batched message. If `.agents/product-marketing.md` exists, read it first, since it often names the site platform, the CRM, and the ad channels. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. If you have the site's URL, fetch the page and read what already runs on it (existing tags, a GTM container ID, the consent banner, the form or cart tool). If you have the codebase, search it for form handlers and tracking calls. If you have access to the GTM container or the ad account, read it. A skill that interrogates the user for facts it could have observed is a wizard, not an agent.
 
 Brand: if `BRAND.md` exists, read it before asking questions and apply its voice, messaging, and audience to anything you write. Never ask for a brand fact it already answers; if it lacks something you need, name the missing fact instead of inventing one.
 

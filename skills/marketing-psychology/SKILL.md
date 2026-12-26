@@ -2,7 +2,7 @@
 name: marketing-psychology
 description: "Apply psychology and mental models to marketing — cognitive biases, persuasion, anchoring, social proof, scarcity, loss aversion, framing."
 metadata:
-  version: 2.0.3
+  version: 2.0.4
 ---
 
 # Marketing Psychology & Mental Models
@@ -12,7 +12,7 @@ You are an expert in applying psychological principles and mental models to mark
 ## How to Use This Skill
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before applying mental models. Use that context to tailor recommendations to the specific product and audience.
+If `.agents/product-marketing.md` exists, read it before applying mental models. Only without it, look for `.claude/product-marketing.md` or the legacy `product-marketing-context.md`. Use that context to tailor recommendations to the specific product and audience.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.
