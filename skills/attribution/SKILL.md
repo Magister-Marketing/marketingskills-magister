@@ -2,7 +2,7 @@
 name: attribution
 description: "Work out which marketing drives revenue, or whether a channel is really working — attribution models, platforms that over-claim, MMM, incrementality and holdout tests, self-reported attribution, podcasts and dark social. A correlation is a lead until a holdout or matched windows show the lift. For UTMs and tracking plans, see analytics; for pixels and CAPI, conversion-tracking; for CRM revenue, revops."
 metadata:
-  version: 1.1.11
+  version: 1.1.10
 ---
 
 # Attribution
@@ -16,7 +16,7 @@ This skill has two pillars. Know which one the user needs before you dive in:
 
 Most requests start with (A). Reach for (B) only when they control the surface and want to build.
 
-Product context: use `BRAND.md` when it exists, otherwise check for `.agents/product-marketing.md` and read it if present — business type, sales cycle, and primary conversion drive almost every recommendation here.
+Product context: check for `.agents/product-marketing.md` and read it if present — business type, sales cycle, and primary conversion drive almost every recommendation here.
 
 Brand: if `BRAND.md` exists, read it before asking questions and apply its voice, messaging, and audience to anything you write. Never ask for a brand fact it already answers; if it lacks something you need, name the missing fact instead of inventing one.
 
