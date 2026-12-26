@@ -2,7 +2,7 @@
 name: aso
 description: "Audit and optimize App Store and Google Play listings — score metadata, keywords, visuals, ratings; competitor comparison. Use on store URLs."
 metadata:
-  version: 2.1.1
+  version: 2.1.2
 ---
 
 # ASO Audit
@@ -21,7 +21,7 @@ prioritized action plan.
 ## Before Auditing
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `BRAND.md` exists, it already holds this context: use it, and do not look for another file. Otherwise, if `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

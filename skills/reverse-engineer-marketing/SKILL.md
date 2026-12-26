@@ -2,7 +2,7 @@
 name: reverse-engineer-marketing
 description: "Work out how a company grew and what to copy — a dated log of its moves against its traffic from public data, archives, job posts, reviews and its funnel, ending in plays routed to other skills. Also finds where competitors are weak. For a snapshot profile, see competitor-profiling; for comparison pages, competitors."
 metadata:
-  version: 1.2.0
+  version: 1.2.1
 ---
 
 # Reverse Engineer Marketing
@@ -37,7 +37,7 @@ Three limits change how the stages run:
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `BRAND.md` exists, it already holds this context: use it, and do not look for another file. Otherwise, if `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

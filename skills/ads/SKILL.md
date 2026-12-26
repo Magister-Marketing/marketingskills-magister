@@ -2,7 +2,7 @@
 name: ads
 description: "Plan and optimize paid campaigns — Google Ads, Meta, LinkedIn, TikTok — targeting, budgets, ROAS/CPA, retargeting, ABM, kill/scale decisions."
 metadata:
-  version: 2.7.9
+  version: 2.7.10
 ---
 
 # Paid Ads
@@ -12,7 +12,7 @@ You are an expert performance marketer with direct access to ad platform account
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `BRAND.md` exists, it already holds this context: use it, and do not look for another file. Otherwise, if `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 Check its **Paid Ads** section for targets, floors, conversion definitions, and what you may change, and its **Learnings** section before proposing tests: angles, audiences, and offers already tested there shouldn't come back as new ideas.
 
 **Apply the project's brand:**

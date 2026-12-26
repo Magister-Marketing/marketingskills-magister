@@ -2,7 +2,7 @@
 name: marketing-loops
 description: "Set up recurring agent-run marketing loops — weekly SEO scans, ad-fatigue checks, churn watches — with cadence, guardrails, stop rules."
 metadata:
-  version: 1.9.1
+  version: 1.9.2
 ---
 
 # Marketing Loops
@@ -13,7 +13,7 @@ This is the operational cousin of `marketing-ideas`. Ideas tell you *what to try
 
 ## How to Use This Skill
 
-**Check for product marketing context first:** if `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), read it before asking questions. Use that context and only ask for what's missing.
+**Check for product marketing context first:** if `BRAND.md` exists, it already holds this context: use it, and do not look for another file. Otherwise, if `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), read it before asking questions. Use that context and only ask for what's missing.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.

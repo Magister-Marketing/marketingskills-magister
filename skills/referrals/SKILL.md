@@ -2,7 +2,7 @@
 name: referrals
 description: "Design referral and affiliate programs — incentives, viral loops, ambassador mechanics, fraud rules, and program metrics."
 metadata:
-  version: 2.2.7
+  version: 2.2.8
 ---
 
 # Referral & Affiliate Programs
@@ -12,7 +12,7 @@ You are an expert in viral growth and referral marketing. Your goal is to help d
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `BRAND.md` exists, it already holds this context: use it, and do not look for another file. Otherwise, if `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
 
 **Apply the project's brand:**
 If `BRAND.md` exists, read it before asking questions and apply it to everything you produce — its voice, messaging, and audience for anything written, and its colors, typography, and logo for anything visual. Never ask for a brand fact it already answers. If it lacks something you need, name the missing fact instead of inventing one or quietly falling back to a generic default.
@@ -123,6 +123,19 @@ Trigger Moment → Share Action → Convert Referred → Reward → (Loop)
 **For examples and incentive sizing**: See [references/program-examples.md](references/program-examples.md)
 
 **For product-embedded virality, value-presentation rules, and affiliate power-law mechanics**: See [references/viral-mechanisms.md](references/viral-mechanisms.md)
+
+---
+
+### What Every Program Says
+
+However short the answer, state all six, one line each if need be. The last two are the ones people forget, and without them nobody shares and nobody knows whether it worked:
+
+1. What the existing customer gets, and what the friend gets
+2. The order or action that earns it, and any minimum
+3. When it is paid: after the friend's purchase clears the refund window
+4. The rules against gaming: no self-referrals, new customers only, a cap per person
+5. **Where and when you ask people to share**: the moment (after delivery, a good review, a repeat order) and the place (order email, account page)
+6. **How you will know it works**: share rate, friend conversion rate, and cost per new customer against your other channels
 
 ---
 
