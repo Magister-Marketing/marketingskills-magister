@@ -1,0 +1,11 @@
+# Upstream files this fork removes on purpose. When upstream changes one, the
+# weekly sync keeps it removed (a modify/delete conflict it settles itself) and
+# names it in the PR. Remove a line here to take upstream's copy back.
+#
+# The collectors run on Magister's side (magister-public-research); the skill
+# says so, and the shell has no network.
+skills/reverse-engineer-marketing/scripts/teardown.mjs
+tests/clis/reverse-engineer-teardown.test.cjs
+# The agent is Magister: the runtime would list this guide as "Magister:
+# unavailable". The skills point at the native magister-* skills instead.
+tools/integrations/magister.md
