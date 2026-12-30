@@ -14,6 +14,19 @@ How to write a press release and where to send it. A release is a dated, public 
 
 ---
 
+## Working in Magister
+
+Use the project's tools when available. On the hosted agent each name starts with `magister_`. On the external connector pass `project_id` for the selected brand inside `arguments` alongside the unprefixed tool’s fields. Use the read action for lookups. Use the write action only for requested saves. Check `list_press_releases` for current access and price only if needed. Outside distribution can be paused while private drafting and saved-answer checks still work.
+
+1. Identify who benefits, what changed, a dated public source for each material claim and the first action a reader can take. Never invent a quote, endorsement, measurement or date. Keep unsupported details out of the copy.
+2. Save only on request. Send `save_press_release` a `draft` with `issuer` and `headline`, plus known fields. A single factual sentence can start a private draft. Keep the third-person headline within 120 characters, ideally 80. Separate `summary` and plain-text `body`. Put one clean HTTPS link in `destination`. Leave contact details to the app.
+3. For review, use 300–700 words or the returned package limit. Include `news`, `audience`, `action`, `city`, `country`, `industry`, `timing` and `evidence` entries with `claim`, `url` and actual `verified_on` dates. Draft four distinct questions that buyers could ask without naming the issuer and one factual question that does name it. Preserve them in that order in `questions`.
+4. Give each save a new `idempotency_key`. Reuse it only to retry an identical request. For an edit, read `get_press_release` first, send the complete revised draft with `release_id` and `revision` and stop if someone else changed it. On an ambiguous result, read back before trying anything else. Point the user to `editor_url`, including for approvals. Only the app can collect consent or payment.
+5. For a public EIN article, `get_press_release` accepts `article_url` in place of `release_id`, even for work published elsewhere. Report dates, coverage and distinct saved answers, original links and possible copies. Separate questions that omit the issuer. Report how many answers had usable sources. The service excludes `unverified_answers` when older links may include search results the answer did not cite. Keep those and missing sources unknown. Never add up link counts as answers.
+6. For an order use the saved `measurement`. Label `simulated` records. Compare the same buyer questions and engine with matching provider and model labels when available. Show paired denominators and missing reads. Only answers with sources score citations. Keep branded accuracy separate.
+7. Compare the two 28-day GA4 windows in the property’s time zone. The tagged row can overlap page traffic. Never add them or call key events signups. Day 35 closes the separate UTC signup cohort. Use only reported first actions within 24 hours and first payments within seven days. Missing counts stay unknown. Avoid causal and return-on-investment claims without evidence.
+8. Suggest a measurable next action. Fix missing tags first. For visits with weak activation, test the destination or first task. Explain the baseline, metric and decision date. Ask before adding a task. With no active plan, offer the brief. Every new release needs a fresh approval.
+
 ## When a Release Is Worth It
 
 Write one when:
@@ -82,7 +95,7 @@ Prices checked 2026-10-20. PR Newswire and Business Wire don't publish rate card
 |--------|------|--------------|-----------|
 | **Own newsroom page** (`/press` or `/newsroom`) | Free | The canonical copy on your domain, indexed with the rest of your site | Only people who already look for you will find it |
 | **[PRLog](https://www.prlog.org)** | Free; optional paid package removes ads | A hosted, search-indexed release page | Low editorial bar, little journalist readership |
-| **[EIN Presswire](https://www.einpresswire.com/pricing)** | $149 for 1 release, $499 for 5, $999 for 15 | Syndication to news sites, Google News, and (per their page) an AP News placement | 700-word limit on the single release; placements are syndicated copies, not articles |
+| **[EIN Presswire](https://www.einpresswire.com/pricing)** | Check current direct pricing. For Magister use only the approved in-app quote. | Paid distribution and a provider report | Package limits and editorial acceptance apply. Verify placement from the report. |
 | **[PR Newswire](https://www.prnewswire.com)** | No public prices. Estimates: about $800+ for a 400-word US national release, plus a $195 annual membership | The largest newsroom and journalist reach; used for public company disclosure | Cost grows fast with length, images, and add-ons; pricing requires a sales call |
 | **[Business Wire](https://www.businesswire.com)** | No public prices. Estimates: about $475 local to $760-$940 national for 400 words | Similar reach to PR Newswire; also disclosure-grade | Same as PR Newswire |
 
@@ -92,14 +105,14 @@ Other mid-priced wires (PRWeb, GlobeNewswire, Accesswire) work like EIN Presswir
 
 ## Picking an Option
 
-Post every release on your own newsroom page first. Then add distribution based on the goal:
+Consider an owned newsroom page first. Choose any additional distribution by the goal.
 
 | Goal | Fits |
 |------|------|
 | A dated public record, nothing more | Own newsroom page, optionally PRLog |
 | Search presence and syndicated copies for a launch, small budget | EIN Presswire, or another low-cost wire |
 | Earnings, M&A, or other material news at a public company | PR Newswire or Business Wire, with legal review |
-| An agent running the launch end to end with no human checkout | A pay-per-call wire API (see the registry's Press Release Distribution category), or a human buys a wire package and the agent writes the copy |
+| An agent helping with launch preparation | Save a private draft and give the owner the review link. A person handles approval and distribution. |
 | Actual articles written by reporters | None of the above alone. Pitch (see [journalist-pitching.md](journalist-pitching.md)) |
 
 ---

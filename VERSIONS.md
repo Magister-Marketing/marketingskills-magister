@@ -45,7 +45,7 @@ Current versions of all skills. Agents can compare against local versions to che
 | product-marketing | 2.2.3 | 2026-11-09 |
 | programmatic-seo | 2.1.4 | 2026-12-25 |
 | prospecting | 1.8.1 | 2026-12-25 |
-| public-relations | 1.3.2 | 2026-12-25 |
+| public-relations | 1.4.0 | 2026-12-29 |
 | referrals | 2.2.8 | 2026-12-25 |
 | reverse-engineer-marketing | 1.2.1 | 2026-12-25 |
 | revops | 2.2.5 | 2026-12-25 |
@@ -59,6 +59,10 @@ Current versions of all skills. Agents can compare against local versions to che
 | video | 2.4.8 | 2026-12-25 |
 
 ## Recent Changes
+
+### 2.14.33 (2026-12-29)
+
+- public-relations (1.3.2 → 1.4.0) checks news, saves versioned drafts and reads the selected brand’s EIN article citations, tagged traffic and reported first actions through Magister when connected. Approval stays in the app.
 
 ### 2.14.32 (2026-12-25)
 
