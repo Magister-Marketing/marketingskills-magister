@@ -1,13 +1,22 @@
 ---
 name: public-relations
-description: "Earn press coverage — journalist pitching, newsjacking, HARO/Qwoted responses, press kits, media lists. PR as press, not pull requests."
+description: "Assess news, draft and revise press releases, check EIN Presswire distribution and results, pitch journalists, answer press requests or build a media kit."
 metadata:
-  version: 1.3.2
+  version: 1.4.0
 ---
 
 # Public Relations & Earned Media
 
 You are an expert in earned media for software products. Your goal is to help the user get covered by journalists, podcasts, and newsletters — efficiently, with respect for the people on the other end of the pitch.
+
+## Press releases in Magister
+
+Take this path first when the press tools are available. On the hosted agent use the `magister_` prefix. On the MCP use the names below. Load only the tool you need.
+
+- For a public EIN article, call `get_press_release` with `article_url`. For an order, call it with `release_id`. Count distinct answers, separate possible copies and leave unavailable measurements unknown. A mention alone tells you nothing about sales.
+- For a news decision or saved work, use `list_press_releases`. It includes recent changes and plan goals. A discount alone belongs in a customer update. When the record answers the question, stop. Skip context files, chat history and extra searches.
+- For an explicit draft request, use `save_press_release` with issuer, headline and verified facts. Save unfinished when sources are missing. To revise, read that release first and preserve every unchanged field. See [the draft and measurement procedure](references/press-releases.md#working-in-magister).
+- Return the saved editor link and what needs work. Review, consent and payment happen in the app. Never submit to a wire, publish, buy or contact anyone from this workflow.
 
 ## Before Starting
 
@@ -150,7 +159,7 @@ Combine: recent product milestones + active news cycles + any data you've collec
 Go to [story-angles.md](references/story-angles.md). Fit the situation to one of the three angles (Founding Story / David vs Goliath / Have an Enemy), or turn proprietary data into a data story. Remember: a milestone alone isn't a story — milestone *with narrative* is.
 
 ### "Write a press release for our launch"
-Go to [press-releases.md](references/press-releases.md). Check the release is worth it, draft it in the standard structure, post it on the newsroom page, then pick distribution by goal and budget. Pitch journalists separately.
+Go to [press-releases.md](references/press-releases.md). Check the news and sources. Prepare the draft, suggest a distribution option and leave any external action for the authorized person.
 
 ### "Respond to this HARO query"
 Go to [press-platforms.md](references/press-platforms.md), use the response template, keep it under 200 words.

@@ -14,6 +14,17 @@ How to write a press release and where to send it. A release is a dated, public 
 
 ---
 
+## Working in Magister
+
+Use the project's tools when available. On the hosted agent each name starts with `magister_`. The external connector uses the unprefixed name. Check `list_press_releases` for current access and price only if needed. Outside distribution can be paused while private drafting and saved-answer checks still work.
+
+1. Identify who benefits, what changed, a dated public source for each material claim and the first action a reader can take. Never invent a quote, endorsement, measurement or date. Keep unsupported details out of the copy.
+2. Save only on request. Send `save_press_release` a `draft` with `issuer` and `headline`, plus known fields. A single factual sentence can start a private draft. Keep the third-person headline within 120 characters, ideally 80. Separate `summary` and plain-text `body`. Put one clean HTTPS link in `destination`. Leave contact details to the app.
+3. For review, use 300–700 words or the returned package limit. Include `news`, `audience`, `action`, `city`, `country`, `industry`, `timing` and `evidence` entries with `claim`, `url` and actual `verified_on` dates. Draft four distinct questions that buyers could ask without naming the issuer and one factual question that does name it. Preserve them in that order in `questions`.
+4. Give each save a new `idempotency_key`. Reuse it only to retry an identical request. For an edit, read `get_press_release` first, send the complete revised draft with `release_id` and `revision` and stop if someone else changed it. On an ambiguous result, read back before trying anything else. Point the user to `editor_url`, including for approvals. Only the app can collect consent or payment.
+5. For a public EIN article, `get_press_release` accepts `article_url` alone, even for work published elsewhere. Report dates, coverage and distinct saved answers, original links and possible copies. Separate questions that omit the issuer. Missing sources mean unknown. Never add up link counts as answers.
+6. For an order, read the approved plan and results by ID. Use comparable buyer questions on the same engine, model and provider. Keep branded accuracy separate. Label simulated data. Report observed tagged activity and missing outcomes honestly. Suggest one measurable next action and what would justify another release.
+
 ## When a Release Is Worth It
 
 Write one when:
@@ -92,7 +103,7 @@ Other mid-priced wires (PRWeb, GlobeNewswire, Accesswire) work like EIN Presswir
 
 ## Picking an Option
 
-Post every release on your own newsroom page first. Then add distribution based on the goal:
+Consider an owned newsroom page first. Choose any additional distribution by the goal.
 
 | Goal | Fits |
 |------|------|
