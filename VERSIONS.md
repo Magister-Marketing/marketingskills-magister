@@ -62,7 +62,7 @@ Current versions of all skills. Agents can compare against local versions to che
 
 ### 2.14.33 (2026-12-29)
 
-- public-relations (1.3.2 → 1.4.0) checks news, saves versioned drafts and reads distinct EIN article citations through Magister when connected. Approval stays in the app.
+- public-relations (1.3.2 → 1.4.0) checks news, saves versioned drafts and reads the selected brand’s EIN article citations, tagged traffic and reported first actions through Magister when connected. Approval stays in the app.
 
 ### 2.14.32 (2026-12-25)
 

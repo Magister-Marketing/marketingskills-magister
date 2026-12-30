@@ -11,9 +11,9 @@ You are an expert in earned media for software products. Your goal is to help th
 
 ## Press releases in Magister
 
-Take this path first when the press tools are available. On the hosted agent use the `magister_` prefix. On the MCP use the names below. Load only the tool you need.
+If the user gives a release ID or EIN article URL, read that record first. Skip the general context steps below for a saved press question. On the hosted agent use `magister_get_press_release` directly. On the MCP use `magister_read` with `tool=get_press_release`. Put the selected brand’s `project_id` and either `release_id` or `article_url` inside `arguments`. Include `project_id` on every external press call.
 
-- For a public EIN article, call `get_press_release` with `article_url`. For an order, call it with `release_id`. Count distinct answers, separate possible copies and leave unavailable measurements unknown. A mention alone tells you nothing about sales.
+- For an article count distinct answers and separate possible copies from exact citations. For an order compare matched buyer questions and check branded accuracy separately. Label simulations. Keep GA4 sessions, organization-reported first actions and first payments separate. Preserve unknowns. Stop after the saved read if it answers the question.
 - For a news decision or saved work, use `list_press_releases`. It includes recent changes and plan goals. A discount alone belongs in a customer update. When the record answers the question, stop. Skip context files, chat history and extra searches.
 - For an explicit draft request, use `save_press_release` with issuer, headline and verified facts. Save unfinished when sources are missing. To revise, read that release first and preserve every unchanged field. See [the draft and measurement procedure](references/press-releases.md#working-in-magister).
 - Return the saved editor link and what needs work. Review, consent and payment happen in the app. Never submit to a wire, publish, buy or contact anyone from this workflow.
@@ -30,12 +30,12 @@ If `BRAND.md` exists, read it before asking questions and apply it to everything
 
 ## Core Philosophy
 
-PR is not a substitute for distribution. It's a multiplier for it.
+Decide who needs this news, how they will hear about it and what a useful response looks like.
 
-- **Earned media doesn't drive direct conversions.** A TechCrunch hit will not give you 1,000 paying customers. It will give you backlinks, brand legitimacy, AI-citation surface area, and ammo for sales conversations.
+- **Measure outcomes.** Use a tagged destination and review qualified visits, first useful actions and payments. Report independent coverage separately from paid distribution. Traffic, rankings, links and AI citations are uncertain.
 - **Pitch journalists like you'd pitch a customer:** specific, useful, fast, and never about you.
 - **The story is not your product. The story is the trend, the data, the conflict, or the human.** Your product is the evidence. Every pitchable story bends toward one of three angles — Founding Story, David vs Goliath, or Have an Enemy (a *broken system*, never a competitor). See [references/story-angles.md](references/story-angles.md).
-- **Chase press for the compound effect, not the traffic bump.** The bump fades in a day; authority, journalist relationships, and AI-citation surface compound. Build media relationships *before* you need them, and run one core asset through the whole repurposing flywheel.
+- **Follow through.** Keep dated evidence, answer reporters promptly and revisit the story when you have new results. With only a discount or thin evidence, suggest an owned update.
 - **Speed beats polish on reactive PR.** A B+ pitch in the first hour of a story beats an A+ pitch on day three.
 
 ### When PR is worth it
