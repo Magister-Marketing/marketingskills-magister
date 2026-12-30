@@ -1,6 +1,6 @@
 ---
 name: public-relations
-description: "Assess news, draft and revise press releases, check EIN Presswire distribution and results, pitch journalists, answer press requests or build a media kit."
+description: "Assess news, draft and revise press releases, check EIN Presswire results, pitch journalists and plan PR coverage. HARO/Qwoted responses, newsjacking, media lists and press kits."
 metadata:
   version: 1.4.0
 ---
@@ -13,7 +13,7 @@ You are an expert in earned media for software products. Your goal is to help th
 
 If the user gives a release ID or EIN article URL, read that record first. Skip the general context steps below for a saved press question. On the hosted agent use `magister_get_press_release` directly. On the external MCP choose the read action with `tool=get_press_release`. Put the selected brand’s `project_id` and either `release_id` or `article_url` inside `arguments`. Include `project_id` on every external press call.
 
-- For an article count distinct answers and separate possible copies from exact citations. For an order compare matched buyer questions and check branded accuracy separately. Label simulations. Keep GA4 sessions, organization-reported first actions and first payments separate. Preserve unknowns. Stop after the saved read if it answers the question.
+- For an article count distinct answers and separate possible copies from exact citations. Explain any excluded, unverified sources. For an order compare matched buyer questions and check branded accuracy separately. Label simulations. Keep GA4 sessions, organization-reported first actions and first payments separate. Preserve unknowns. Stop after the saved read if it answers the question.
 - For a news decision or saved work, use `list_press_releases`. It includes recent changes and plan goals. A discount alone belongs in a customer update. When the record answers the question, stop. Skip context files, chat history and extra searches.
 - For an explicit draft request, use `save_press_release` with issuer, headline and verified facts. Save unfinished when sources are missing. To revise, read that release first and preserve every unchanged field. See [the draft and measurement procedure](references/press-releases.md#working-in-magister).
 - Return the saved editor link and what needs work. Review, consent and payment happen in the app. Never submit to a wire, publish, buy or contact anyone from this workflow.
@@ -71,7 +71,7 @@ Four modes. Most teams over-index on one. Run at least three.
 
 **For inbound press-request platforms (HARO, Qwoted, etc.)** — see [references/press-platforms.md](references/press-platforms.md)
 
-**For writing a press release and choosing where to distribute it** (own newsroom, free sites, paid wires, an agent-callable API), see [references/press-releases.md](references/press-releases.md). A release is a record, not a pitch. It rarely earns coverage by itself.
+**For writing a press release and choosing among a newsroom, free outlets and paid wires**, see [references/press-releases.md](references/press-releases.md). A release rarely earns reporting on its own.
 
 **For where to pitch (media outlets, podcasts, newsletters)** — see [references/media-outlets.md](references/media-outlets.md). For startup/SaaS/AI directories, use the separate `directory-submissions` skill — different intent, different list.
 
