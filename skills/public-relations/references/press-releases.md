@@ -16,7 +16,7 @@ How to write a press release and where to send it. A release is a dated, public 
 
 ## Working in Magister
 
-Use the project's tools when available. On the hosted agent each name starts with `magister_`. On the external connector pass `project_id` for the selected brand inside `arguments` alongside the unprefixed tool’s fields. Use `magister_read` for reads and `magister_act` only for requested saves. Check `list_press_releases` for current access and price only if needed. Outside distribution can be paused while private drafting and saved-answer checks still work.
+Use the project's tools when available. On the hosted agent each name starts with `magister_`. On the external connector pass `project_id` for the selected brand inside `arguments` alongside the unprefixed tool’s fields. Use the read action for lookups. Use the write action only for requested saves. Check `list_press_releases` for current access and price only if needed. Outside distribution can be paused while private drafting and saved-answer checks still work.
 
 1. Identify who benefits, what changed, a dated public source for each material claim and the first action a reader can take. Never invent a quote, endorsement, measurement or date. Keep unsupported details out of the copy.
 2. Save only on request. Send `save_press_release` a `draft` with `issuer` and `headline`, plus known fields. A single factual sentence can start a private draft. Keep the third-person headline within 120 characters, ideally 80. Separate `summary` and plain-text `body`. Put one clean HTTPS link in `destination`. Leave contact details to the app.
